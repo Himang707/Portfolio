@@ -1,61 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ================================================================
-   PORTFOLIO DESIGN TOKENS
-   Ivory background, crisp black outlines, offset hard shadows,
-   pastel yellow, blue, pink, and lavender accents.
-================================================================ */
 :root {
-  --bg-ivory: #FAF7F0;
-  --bg-card: #FFFFFF;
-  --text-main: #111111;
-  --text-muted: #4B5563;
-  --outline: #111111;
-
-  /* Pastel Palette */
-  --pastel-yellow: #FFE57F;
-  --pastel-blue: #A5D8FF;
-  --pastel-pink: #FFAEC8;
-  --pastel-lavender: #D8B4FE;
-  --pastel-mint: #A7F3D0;
-  --pastel-peach: #FFD8A8;
-
-  /* Fonts */
-  --font-space: 'Space Grotesk', system-ui, sans-serif;
-  --font-inter: 'Inter', system-ui, sans-serif;
+  --bg-desk: #DFD3C0;
+  --bg-paper: #FFFDF7;
+  --ink-primary: #0F172A;
+  --font-space: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  --font-inter: var(--font-inter), 'Inter', system-ui, sans-serif;
 }
 
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-  background-color: var(--bg-ivory);
-  color: var(--text-main);
-}
-
-body {
-  background-color: var(--bg-ivory);
-  color: var(--text-main);
-  font-family: var(--font-space);
+html, body {
+  background-color: #0D1322;
+  color: var(--ink-primary);
+  font-family: var(--font-inter);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-::selection {
-  background-color: var(--pastel-yellow);
-  color: #000000;
-}
-
-/* ================================================================
-   TACTILE DESIGN UTILITIES
-================================================================ */
 .font-space {
   font-family: var(--font-space);
 }
@@ -64,663 +31,187 @@ body {
   font-family: var(--font-inter);
 }
 
-/* Hard Shadows */
-.brutal-shadow-xs {
-  box-shadow: 2px 2px 0px #111111;
-}
-
-.brutal-shadow-sm {
-  box-shadow: 3px 3px 0px #111111;
-}
-
-.brutal-shadow {
-  box-shadow: 4px 4px 0px #111111;
-}
-
-.brutal-shadow-md {
-  box-shadow: 6px 6px 0px #111111;
-}
-
-.brutal-shadow-lg {
-  box-shadow: 8px 8px 0px #111111;
-}
-
-.brutal-shadow-xl {
-  box-shadow: 12px 12px 0px #111111;
-}
-
-/* Colored Hard Shadows */
-.brutal-shadow-pink {
-  box-shadow: 5px 5px 0px var(--pastel-pink);
-}
-
-.brutal-shadow-blue {
-  box-shadow: 5px 5px 0px var(--pastel-blue);
-}
-
-.brutal-shadow-yellow {
-  box-shadow: 5px 5px 0px var(--pastel-yellow);
-}
-
-/* Interactive Tactile Button */
-.brutal-btn {
-  border: 2px solid #111111;
-  box-shadow: 4px 4px 0px #111111;
-  transition: all 0.15s cubic-bezier(0.2, 0.8, 0.4, 1);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-}
-
-.brutal-btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px #111111;
-}
-
-.brutal-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px #111111;
-}
-
-/* Interactive Tactile Card */
-.brutal-card {
-  background-color: #FFFFFF;
-  border: 2px solid #111111;
-  box-shadow: 5px 5px 0px #111111;
-  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.4, 1);
-}
-
-.brutal-card:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0px #111111;
-}
-
-/* Highlight marker behind text */
-.highlight-yellow {
-  background-color: var(--pastel-yellow);
-  position: relative;
-  display: inline-block;
-  padding: 0 0.25em;
-  border: 2px solid #111111;
-  box-shadow: 3px 3px 0px #111111;
-  transform: rotate(-1.5deg);
-}
-
-/* Scrapbook sticker badge */
-.scrapbook-sticker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.25rem 0.75rem;
-  border: 2px solid #111111;
-  font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  box-shadow: 3px 3px 0px #111111;
-  user-select: none;
-}
-
-/* Subtle gentle floating animation for scrapbook stickers */
-@keyframes sticker-bob {
-  0%, 100% {
-    transform: translateY(0px) rotate(var(--rot, 0deg));
-  }
-  50% {
-    transform: translateY(-4px) rotate(calc(var(--rot, 0deg) + 1deg));
-  }
-}
-
-.animate-sticker-bob {
-  animation: sticker-bob 3.6s ease-in-out infinite;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #FAF7F0;
-  border-left: 2px solid #111111;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #FFE57F;
-  border: 2px solid #111111;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #FFAEC8;
-}
-
-/* Bottom Ticker Marquee animation */
-@keyframes brutal-marquee {
+/* Mobile / fallback subtle slide-turn animations */
+@keyframes notebookNext {
   0% {
-    transform: translateX(0%);
+    opacity: 0;
+    transform: translateX(20px);
   }
   100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  display: inline-flex;
-  width: max-content;
-  animation: brutal-marquee 28s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-/* ================================================================
-   AMBIENT BACKGROUND EMOJI DRIFT ANIMATIONS
-   Dynamic, buoyant floating speed with lively organic movement
-================================================================ */
-@keyframes emoji-drift-1 {
-  0%, 100% {
-    transform: translateY(0px) translateX(0px) rotate(var(--rot, 0deg));
-  }
-  50% {
-    transform: translateY(-22px) translateX(8px) rotate(calc(var(--rot, 0deg) + 7deg));
-  }
-}
-
-@keyframes emoji-drift-2 {
-  0%, 100% {
-    transform: translateY(0px) translateX(0px) rotate(var(--rot, 0deg));
-  }
-  50% {
-    transform: translateY(20px) translateX(-10px) rotate(calc(var(--rot, 0deg) - 8deg));
-  }
-}
-
-@keyframes emoji-drift-3 {
-  0%, 100% {
-    transform: translateY(0px) translateX(0px) rotate(var(--rot, 0deg));
-  }
-  50% {
-    transform: translateY(-18px) translateX(-12px) rotate(calc(var(--rot, 0deg) + 6deg));
-  }
-}
-
-@keyframes emoji-drift-4 {
-  0%, 100% {
-    transform: translateY(0px) scale(1) rotate(var(--rot, 0deg));
-  }
-  50% {
-    transform: translateY(22px) scale(1.12) rotate(calc(var(--rot, 0deg) - 7deg));
-  }
-}
-
-.animate-emoji-drift-1 {
-  animation: emoji-drift-1 2.8s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-emoji-drift-2 {
-  animation: emoji-drift-2 3.4s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-emoji-drift-3 {
-  animation: emoji-drift-3 3.8s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-emoji-drift-4 {
-  animation: emoji-drift-4 3.1s ease-in-out infinite;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-emoji-drift-1,
-  .animate-emoji-drift-2,
-  .animate-emoji-drift-3,
-  .animate-emoji-drift-4 {
-    animation: none !important;
-  }
-}
-
-/* ================================================================
-   CUTE LOADING SCREEN ANIMATIONS
-================================================================ */
-@keyframes cute-squash-bounce {
-  0%, 100% {
-    transform: translateY(0) scale(1, 1);
-  }
-  20% {
-    transform: translateY(-16px) scale(0.95, 1.05);
-  }
-  40% {
-    transform: translateY(0) scale(1.08, 0.92);
-  }
-  60% {
-    transform: translateY(-8px) scale(0.98, 1.02);
-  }
-  80% {
-    transform: translateY(0) scale(1.02, 0.98);
-  }
-}
-
-@keyframes steam-curl {
-  0% {
-    opacity: 0;
-    transform: translateY(0) scale(0.8) rotate(0deg);
-  }
-  50% {
-    opacity: 0.8;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-20px) scale(1.3) rotate(15deg);
-  }
-}
-
-@keyframes candy-stripe {
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: 40px 0;
-  }
-}
-
-.animate-cute-bounce {
-  animation: cute-squash-bounce 1.6s ease-in-out infinite;
-  transform-origin: bottom center;
-  will-change: transform;
-}
-
-.animate-steam-1 {
-  animation: steam-curl 2s ease-out infinite;
-  display: inline-block;
-  will-change: transform, opacity;
-}
-
-.animate-steam-2 {
-  animation: steam-curl 2s ease-out infinite 0.7s;
-  display: inline-block;
-  will-change: transform, opacity;
-}
-
-@keyframes cup-shadow-pulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.25;
-  }
-  40% {
-    transform: scale(0.65);
-    opacity: 0.12;
-  }
-  60% {
-    transform: scale(0.85);
-    opacity: 0.2;
-  }
-}
-
-.animate-candy-stripe {
-  background-image: repeating-linear-gradient(
-    45deg,
-    rgba(255, 255, 255, 0.35),
-    rgba(255, 255, 255, 0.35) 10px,
-    transparent 10px,
-    transparent 20px
-  );
-  background-size: 40px 40px;
-  animation: candy-stripe 1.2s linear infinite;
-}
-
-.animate-cup-shadow {
-  animation: cup-shadow-pulse 1.6s ease-in-out infinite;
-  transform-origin: center;
-}
-
-@keyframes speed-streak {
-  0% {
-    transform: translateX(60px) scaleX(0.4);
-    opacity: 0;
-  }
-  50% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translateX(-60px) scaleX(1.4);
-    opacity: 0;
-  }
-}
-
-.animate-speed-streak-1 {
-  animation: speed-streak 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-.animate-speed-streak-2 {
-  animation: speed-streak 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite 0.6s;
-}
-
-@keyframes turbo-pulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.03);
-  }
-}
-
-.animate-turbo-pulse {
-  animation: turbo-pulse 1.4s ease-in-out infinite;
-}
-
-/* Full-Screen Warp Speed Spread Out Animations */
-@keyframes warp-expand {
-  0% {
-    transform: scale(0.2);
-    opacity: 0.95;
-  }
-  50% {
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(4.8);
-    opacity: 0;
-  }
-}
-
-.animate-warp-expand {
-  animation: warp-expand 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes speed-rush {
-  0% {
-    transform: translateX(-100%);
-    opacity: 0;
-  }
-  25% {
     opacity: 1;
+    transform: translateX(0);
   }
-  80% {
-    opacity: 0.8;
+}
+
+@keyframes notebookPrev {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
   }
   100% {
-    transform: translateX(100%);
-    opacity: 0;
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
-.animate-speed-rush {
-  animation: speed-rush 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+.animate-notebook-next {
+  animation: notebookNext 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* ================================================================
-   WELCOMING VISITOR ANIMATIONS
-================================================================ */
-@keyframes hand-wave {
-  0%, 100% {
-    transform: rotate(0deg);
-  }
-  15% {
-    transform: rotate(18deg) scale(1.08);
-  }
-  30% {
-    transform: rotate(-10deg) scale(1.04);
+.animate-notebook-prev {
+  animation: notebookPrev 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Realistic 3D Hinged Page-by-Page Flip Animations */
+@keyframes realFlipNext {
+  0% {
+    transform: rotateY(0deg);
+    box-shadow: -4px 0 14px rgba(15, 23, 42, 0.08);
   }
   45% {
-    transform: rotate(16deg) scale(1.08);
+    box-shadow: -22px 10px 38px rgba(15, 23, 42, 0.28);
   }
-  60% {
-    transform: rotate(-6deg);
-  }
-  75% {
-    transform: rotate(10deg);
+  100% {
+    transform: rotateY(-180deg);
+    box-shadow: 4px 0 12px rgba(15, 23, 42, 0.08);
   }
 }
 
-.animate-hand-wave {
-  animation: hand-wave 1.6s ease-in-out infinite;
-  transform-origin: 75% 75%;
-  display: inline-block;
-  will-change: transform;
-}
-
-@keyframes pop-bounce {
+@keyframes realFlipPrev {
   0% {
+    transform: rotateY(0deg);
+    box-shadow: 4px 0 14px rgba(15, 23, 42, 0.08);
+  }
+  45% {
+    box-shadow: 22px 10px 38px rgba(15, 23, 42, 0.28);
+  }
+  100% {
+    transform: rotateY(180deg);
+    box-shadow: -4px 0 12px rgba(15, 23, 42, 0.08);
+  }
+}
+
+@keyframes realFlipShadow {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.28;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes bookOpenStage {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  100% {
+    opacity: 1;
     transform: scale(1);
   }
-  30% {
-    transform: scale(1.18) rotate(3deg);
-  }
-  60% {
-    transform: scale(0.95) rotate(-2deg);
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
-  }
 }
 
-.animate-pop-bounce {
-  animation: pop-bounce 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-@keyframes float-particle {
+@keyframes coverSwingOpen {
   0% {
+    transform: perspective(1800px) rotateY(0deg);
     opacity: 1;
-    transform: translateY(0) scale(0.8) rotate(0deg);
-  }
-  50% {
-    opacity: 0.9;
-    transform: translateY(-24px) scale(1.2) rotate(15deg);
   }
   100% {
+    transform: perspective(1800px) rotateY(-55deg) scale(1.03);
     opacity: 0;
-    transform: translateY(-44px) scale(0.6) rotate(-10deg);
   }
 }
 
-.animate-float-particle {
-  animation: float-particle 0.85s ease-out forwards;
-  pointer-events: none;
-}
-
-@keyframes bubble-wiggle {
-  0%, 100% {
-    transform: translateY(0px) rotate(-1deg);
-  }
-  50% {
-    transform: translateY(-3px) rotate(1deg);
-  }
-}
-
-.animate-bubble-wiggle {
-  animation: bubble-wiggle 2.4s ease-in-out infinite;
-}
-
-/* ================================================================
-   NATURE & WELCOME SCREEN ANIMATIONS
-================================================================ */
-@keyframes sunbeam-pulse {
-  0%, 100% {
-    opacity: 0.65;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.95;
-    transform: scale(1.08);
-  }
-}
-
-.animate-sunbeam-pulse {
-  animation: sunbeam-pulse 7s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-@keyframes leaf-drift {
+@keyframes bookCloseSettle {
   0% {
-    transform: translateY(0px) translateX(0px) rotate(0deg);
-  }
-  25% {
-    transform: translateY(-12px) translateX(6px) rotate(6deg);
-  }
-  50% {
-    transform: translateY(8px) translateX(-8px) rotate(-4deg);
-  }
-  75% {
-    transform: translateY(-6px) translateX(10px) rotate(4deg);
+    opacity: 0;
+    transform: perspective(1800px) rotateY(28deg) scale(0.96);
   }
   100% {
-    transform: translateY(0px) translateX(0px) rotate(0deg);
+    opacity: 1;
+    transform: perspective(1800px) rotateY(0deg) scale(1);
   }
 }
 
-.animate-leaf-drift {
-  animation: leaf-drift 14s ease-in-out infinite;
+.animate-real-flip-next {
+  animation: realFlipNext 0.64s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+}
+
+.animate-real-flip-prev {
+  animation: realFlipPrev 0.64s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+}
+
+.animate-real-flip-shadow {
+  animation: realFlipShadow 0.64s ease-in-out forwards;
+}
+
+.animate-cover-swing-open {
+  animation: coverSwingOpen 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: left center;
+}
+
+.animate-book-open {
+  animation: bookOpenStage 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-book-close {
+  animation: bookCloseSettle 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: center center;
+}
+
+/* Subtle 3D Depth Parallax on Painted Spread Art */
+.notebook-parallax-art {
+  transform: translate3d(
+    calc(var(--px, 0) * -9px),
+    calc(var(--py, 0) * -6px),
+    0
+  ) scale(1.025);
+  transition: transform 0.22s ease-out;
   will-change: transform;
 }
 
-@keyframes plant-sway {
-  0%, 100% {
-    transform: rotate(0deg);
-  }
-  30% {
-    transform: rotate(2.5deg);
-  }
-  70% {
-    transform: rotate(-2.2deg);
-  }
+/* Lifting Dog-Ear Paper Corner Curls */
+.page-curl-right {
+  background: linear-gradient(
+    315deg,
+    #DFD3C0 0%,
+    #DFD3C0 44%,
+    #E6DEC8 48%,
+    #FAF6EA 52%,
+    rgba(15, 23, 42, 0.14) 55%,
+    transparent 62%
+  );
+  transform-origin: bottom right;
 }
 
-.animate-plant-sway {
-  animation: plant-sway 4.2s ease-in-out infinite;
-  transform-origin: 80px 92px;
-  will-change: transform;
+.page-curl-left {
+  background: linear-gradient(
+    45deg,
+    #DFD3C0 0%,
+    #DFD3C0 44%,
+    #E6DEC8 48%,
+    #FAF6EA 52%,
+    rgba(15, 23, 42, 0.14) 55%,
+    transparent 62%
+  );
+  transform-origin: bottom left;
 }
 
-@keyframes flower-bloom {
-  0% {
-    transform: scale(0) rotate(-30deg);
-    opacity: 0;
-  }
-  65% {
-    transform: scale(1.18) rotate(6deg);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
-    opacity: 1;
-  }
-}
-
-.animate-flower-bloom {
-  animation: flower-bloom 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-  will-change: transform;
-}
-
-@keyframes leaf-pop {
-  0% {
-    transform: scale(0);
-    opacity: 0;
-  }
-  70% {
-    transform: scale(1.2);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-.animate-leaf-pop {
-  animation: leaf-pop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-}
-
-@keyframes mascot-sway {
-  0%, 100% {
-    transform: rotate(0deg);
-  }
-  50% {
-    transform: rotate(3deg);
-  }
-}
-
-.animate-mascot-sway {
-  animation: mascot-sway 3.2s ease-in-out infinite;
-}
-
-@keyframes mascot-wave {
-  0%, 100% {
-    transform: rotate(0deg);
-  }
-  20% {
-    transform: rotate(-22deg);
-  }
-  40% {
-    transform: rotate(12deg);
-  }
-  60% {
-    transform: rotate(-18deg);
-  }
-  80% {
-    transform: rotate(8deg);
-  }
-}
-
-.animate-mascot-wave {
-  animation: mascot-wave 1.5s ease-in-out infinite;
-  transform-origin: 36px 65px;
-}
-
-@keyframes speech-bubble-float {
-  0%, 100% {
-    transform: translate(-50%, 0px);
-  }
-  50% {
-    transform: translate(-50%, -4px);
-  }
-}
-
-.animate-speech-bubble-float {
-  animation: speech-bubble-float 3s ease-in-out infinite;
-}
-
-@keyframes leaf-glide {
-  0% {
-    transform: translateX(-30px) rotate(-15deg);
-    opacity: 0;
-  }
-  30% {
-    opacity: 0.9;
-  }
-  70% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translateX(200px) rotate(25deg);
-    opacity: 0;
-  }
-}
-
-.animate-leaf-glide {
-  animation: leaf-glide 1.6s ease-in-out infinite;
-}
-
-/* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .animate-sunbeam-pulse,
-  .animate-leaf-drift,
-  .animate-plant-sway,
-  .animate-flower-bloom,
-  .animate-leaf-pop,
-  .animate-mascot-sway,
-  .animate-mascot-wave,
-  .animate-speech-bubble-float,
-  .animate-leaf-glide {
+  .animate-notebook-next,
+  .animate-notebook-prev,
+  .animate-real-flip-next,
+  .animate-real-flip-prev,
+  .animate-real-flip-shadow,
+  .animate-cover-swing-open,
+  .animate-book-open,
+  .animate-book-close {
     animation: none !important;
-    transition: opacity 0.2s ease !important;
+  }
+  .notebook-parallax-art {
+    transform: none !important;
   }
 }
-
-
-

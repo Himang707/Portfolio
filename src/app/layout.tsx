@@ -17,32 +17,30 @@ const inter = Inter({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#FAF7F0",
+  themeColor: "#2D2138",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
-  title: "Himang Panchal — Frontend Developer & AI/ML Enthusiast | Portfolio",
+  title: "Himang Panchal — 3D Tech Studio & Notebook Portfolio",
   description:
-    "Personal portfolio of Himang Panchal, a Frontend Developer and AI/ML Enthusiast crafting top-notch web applications and computer vision tools.",
+    "Explore Himang Panchal's 3D tech study room and click the notebook on the table to flip through his portfolio page by page.",
   keywords: [
+    "Himang Panchal",
     "Frontend Developer",
-    "AI/ML Enthusiast",
-    "Web Developer",
-    "React",
+    "Go Systems",
     "Next.js",
     "Computer Vision",
     "Portfolio",
-    "Himang Panchal",
   ],
   authors: [{ name: "Himang Panchal" }],
   creator: "Himang Panchal",
   openGraph: {
-    title: "Himang Panchal — Frontend Developer & AI/ML Enthusiast",
+    title: "Himang Panchal — Notebook Portfolio",
     description:
-      "Personal portfolio of Himang Panchal. Crafting top-notch web applications with bold typography, crisp outlines, and high-impact UX.",
-    siteName: "Himang Portfolio",
+      "Page-by-page portfolio of Himang Panchal: Udayaan Tech, Udyra, Nyay Suraksha (SIH-2026), and Relay.",
+    siteName: "Himang Panchal",
     locale: "en_US",
     type: "website",
   },
@@ -59,17 +57,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} scroll-smooth`}
+      className={`${spaceGrotesk.variable} ${inter.variable}`}
     >
-      <body className="min-h-screen bg-[#FAF7F0] text-[#111111] font-space antialiased selection:bg-[#FFE57F] selection:text-black">
-        {/* Skip to content link */}
-        <a
-          href="#portfolio"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-[#FFE57F] focus:text-black focus:border-2 focus:border-black focus:shadow-brutal focus:font-bold"
-        >
-          Skip to main content
-        </a>
-
+      <body className="min-h-screen bg-[#2D2138] text-[#0F172A] font-inter antialiased">
         {children}
       </body>
     </html>
