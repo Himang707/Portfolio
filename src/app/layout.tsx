@@ -20,6 +20,7 @@ export const viewport: Viewport = {
   themeColor: "#2D2138",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   icons: {
-    icon: "/images/hp-logo.svg",
+    icon: "/images/hp-logo.png",
   },
 };
 

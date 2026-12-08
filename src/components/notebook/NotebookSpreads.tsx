@@ -88,9 +88,9 @@ export function IntroSpread({
   }, []);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 w-full h-full">
+    <div className="grid grid-cols-1 lg:grid-cols-2 w-full h-full">
       {/* Left Page (01): Title, Quote & Inside-Book Table of Contents */}
-      <div className="relative p-5 sm:p-7 lg:p-9 flex flex-col justify-between overflow-hidden border-b md:border-b-0 border-black/10">
+      <div className="relative p-4 sm:p-6 lg:p-8 flex flex-col justify-between overflow-hidden border-b lg:border-b-0 border-black/10">
         <IntroBotanicalArt className="notebook-parallax-art absolute inset-x-0 bottom-0 w-full h-[46%] opacity-90 pointer-events-none" />
 
         <div className="relative z-10 space-y-3.5">
@@ -118,12 +118,12 @@ export function IntroSpread({
             </div>
           </div>
 
-          <blockquote className="max-w-md bg-white/88 backdrop-blur-sm border-l-4 border-[#F59E0B] px-3.5 py-2 rounded-r-md font-inter italic text-xs text-[#334155] leading-relaxed shadow-sm">
+          <blockquote className="w-full max-w-2xl lg:max-w-md bg-white/88 backdrop-blur-sm border-l-4 border-[#F59E0B] px-3.5 py-2 rounded-r-md font-inter italic text-xs text-[#334155] leading-relaxed shadow-sm">
             &ldquo;Curious about the intersection of design, software, and machine intelligence. Focused on learning by shipping real software and collaborating with great teams.&rdquo;
           </blockquote>
 
           {/* Inside-Book Index Box (Fills mid-page naturally) */}
-          <div className="max-w-md bg-white/90 backdrop-blur-sm rounded-lg border border-black/15 p-3 shadow-sm">
+          <div className="w-full max-w-2xl lg:max-w-md bg-white/90 backdrop-blur-sm rounded-lg border border-black/15 p-3 shadow-sm">
             <div className="font-space text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#475569] mb-2">
               Inside This Notebook
             </div>
@@ -165,7 +165,7 @@ export function IntroSpread({
       </div>
 
       {/* Right Page (02): Portrait Plate + Original Headline & Hero Bio + Notebook Stamps */}
-      <div className="relative p-5 sm:p-7 lg:p-9 flex flex-col justify-between">
+      <div className="relative p-4 sm:p-6 lg:p-8 flex flex-col justify-between">
         <div className="space-y-4">
           {/* Portrait & Washi Tape Frame */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
@@ -299,10 +299,10 @@ export function AboutSpread() {
     <div className="relative w-full h-full overflow-hidden">
       <ColorfulRiverSpreadArt className="notebook-parallax-art absolute inset-0 w-full h-full opacity-95 pointer-events-none" />
 
-      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 w-full h-full">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 w-full h-full">
         {/* Left Page (03): About Narrative + Sketched Craft Venn Diagram */}
-        <div className="p-5 sm:p-7 lg:p-9 flex flex-col justify-between gap-3 border-b md:border-b-0 border-black/10">
-          <div className="bg-white/92 backdrop-blur-sm p-4 sm:p-5 rounded-xl border border-[#0F172A]/15 shadow-sm space-y-2.5 max-w-md">
+        <div className="p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-3 border-b lg:border-b-0 border-black/10">
+          <div className="bg-white/92 backdrop-blur-sm p-4 sm:p-5 rounded-xl border border-[#0F172A]/15 shadow-sm space-y-2.5 w-full max-w-2xl lg:max-w-md">
             <span className="inline-block px-2.5 py-0.5 rounded bg-[#FFD166] font-space text-[10px] font-extrabold uppercase tracking-wider text-[#1E1B18]">
               About Himang Panchal
             </span>
@@ -318,7 +318,7 @@ export function AboutSpread() {
           </div>
 
           {/* Sketched Craft Intersection Card (Fills Lower Left Space) */}
-          <div className="bg-white/92 backdrop-blur-sm rounded-xl border border-black/15 p-3.5 max-w-md shadow-sm flex items-center gap-4">
+          <div className="bg-white/92 backdrop-blur-sm rounded-xl border border-black/15 p-3.5 w-full max-w-2xl lg:max-w-md shadow-sm flex items-center gap-4">
             <svg viewBox="0 0 130 100" className="w-28 h-20 shrink-0" aria-hidden="true">
               <circle cx="48" cy="42" r="28" fill="#74C0FC" fillOpacity="0.42" stroke="#0284C7" strokeWidth="1.5" />
               <circle cx="82" cy="42" r="28" fill="#FF8FA3" fillOpacity="0.42" stroke="#E11D48" strokeWidth="1.5" />
@@ -350,7 +350,7 @@ export function AboutSpread() {
         </div>
 
         {/* Right Page (04): 4 Colorful Sticky-Note Pillars + Handwritten Margin Banner */}
-        <div className="p-5 sm:p-7 lg:p-9 flex flex-col justify-between gap-3">
+        <div className="p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-3">
           <div className="space-y-2.5">
             <span className="inline-block px-2.5 py-0.5 rounded bg-[#E0F2FE] font-space text-[10px] font-extrabold uppercase tracking-wider text-[#0369A1]">
               How I Build · Four Pillars
@@ -412,10 +412,10 @@ export function SystemsSpread() {
     <div className="relative w-full h-full overflow-hidden">
       <ColorfulCitySpreadArt className="notebook-parallax-art absolute inset-0 w-full h-full opacity-95 pointer-events-none" />
 
-      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 w-full h-full">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 w-full h-full">
         {/* Left Page (05): UDAYAAN TECH + Organization Tracks Note */}
-        <div className="p-5 sm:p-7 lg:p-9 flex flex-col justify-between gap-3 border-b md:border-b-0 border-black/10">
-          <div className="bg-white/92 backdrop-blur-sm p-4 sm:p-5 rounded-xl border-2 border-[#1E293B]/20 shadow-[4px_4px_0px_rgba(59,130,246,0.2)] max-w-md space-y-2.5">
+        <div className="p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-3 border-b lg:border-b-0 border-black/10">
+          <div className="bg-white/92 backdrop-blur-sm p-4 sm:p-5 rounded-xl border-2 border-[#1E293B]/20 shadow-[4px_4px_0px_rgba(59,130,246,0.2)] w-full max-w-2xl lg:max-w-md space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="px-2.5 py-0.5 rounded bg-[#BAE6FD] font-space text-[10px] font-extrabold uppercase tracking-wider text-[#0C4A6E]">
                 01 · Work / Org
@@ -440,7 +440,7 @@ export function SystemsSpread() {
           </div>
 
           {/* Organization Focus Notebook Card (Fills Lower Left) */}
-          <div className="bg-[#FFFBEB]/95 backdrop-blur-sm p-4 rounded-xl border border-[#F59E0B]/40 max-w-md shadow-sm space-y-2">
+          <div className="bg-[#FFFBEB]/95 backdrop-blur-sm p-4 rounded-xl border border-[#F59E0B]/40 w-full max-w-2xl lg:max-w-md shadow-sm space-y-2">
             <div className="font-space text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#92400E]">
               Core Org Tracks
             </div>
@@ -468,11 +468,11 @@ export function SystemsSpread() {
         </div>
 
         {/* Right Page (06): Interactive UDYRA Defense Diagram + UDYRA Card */}
-        <div className="p-5 sm:p-7 lg:p-9 flex flex-col justify-between gap-3">
+        <div className="p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-3">
           {/* Interactive UDYRA Defense Flow Sketch */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white/92 backdrop-blur-sm p-3.5 rounded-xl border border-black/15 max-w-md shadow-sm space-y-2.5"
+            className="bg-white/92 backdrop-blur-sm p-3.5 rounded-xl border border-black/15 w-full max-w-2xl lg:max-w-md shadow-sm space-y-2.5"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="font-space text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#0369A1]">
@@ -492,7 +492,7 @@ export function SystemsSpread() {
               </button>
             </div>
 
-            <div className="grid grid-cols-3 gap-1.5 text-center font-space text-[10px] font-bold">
+            <div className="grid grid-cols-3 gap-1.5 text-center font-space text-[9.5px] sm:text-[10px] font-bold">
               <div className="p-2 rounded bg-[#F1F5F9] border border-black/10 text-[#0F172A]">
                 1. Rate Limit
               </div>
@@ -512,7 +512,7 @@ export function SystemsSpread() {
           </div>
 
           {/* UDYRA Card */}
-          <div className="bg-white/94 backdrop-blur-sm p-4 sm:p-5 rounded-xl border-2 border-[#1E293B]/20 shadow-[4px_4px_0px_rgba(244,63,94,0.2)] max-w-md space-y-2.5">
+          <div className="bg-white/94 backdrop-blur-sm p-4 sm:p-5 rounded-xl border-2 border-[#1E293B]/20 shadow-[4px_4px_0px_rgba(244,63,94,0.2)] w-full max-w-2xl lg:max-w-md space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="px-2.5 py-0.5 rounded bg-[#FECDD3] font-space text-[10px] font-extrabold uppercase tracking-wider text-[#9F1239]">
                 02 · Auth &amp; Identity Engine
@@ -560,10 +560,10 @@ export function ProjectsSpread() {
     <div className="relative w-full h-full overflow-hidden">
       <ColorfulBirdsSpreadArt className="notebook-parallax-art absolute inset-0 w-full h-full opacity-95 pointer-events-none" />
 
-      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 w-full h-full">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 w-full h-full">
         {/* Left Page (07): NYAY SURAKSHA + Interactive Custody Chain Sketch */}
-        <div className="p-5 sm:p-7 lg:p-9 flex flex-col justify-between gap-3 border-b md:border-b-0 border-black/10">
-          <div className="bg-white/92 backdrop-blur-sm p-4 sm:p-5 rounded-xl border-2 border-[#1E293B]/20 shadow-[4px_4px_0px_rgba(245,158,11,0.25)] max-w-md space-y-2.5">
+        <div className="p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-3 border-b lg:border-b-0 border-black/10">
+          <div className="bg-white/92 backdrop-blur-sm p-4 sm:p-5 rounded-xl border-2 border-[#1E293B]/20 shadow-[4px_4px_0px_rgba(245,158,11,0.25)] w-full max-w-2xl lg:max-w-md space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="px-2.5 py-0.5 rounded bg-[#FDE68A] font-space text-[10px] font-extrabold uppercase tracking-wider text-[#92400E]">
                 03 · SIH 2026
@@ -590,7 +590,7 @@ export function ProjectsSpread() {
           {/* Interactive Tamper-Evident Custody Chain Widget */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white/92 backdrop-blur-sm p-3.5 rounded-xl border border-black/15 max-w-md shadow-sm space-y-2"
+            className="bg-white/92 backdrop-blur-sm p-3.5 rounded-xl border border-black/15 w-full max-w-2xl lg:max-w-md shadow-sm space-y-2"
           >
             <div className="flex items-center justify-between">
               <span className="font-space text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#92400E]">
@@ -609,7 +609,7 @@ export function ProjectsSpread() {
                 <span>{tampered ? "Tamper Detected · Reset" : "Test Tamper Seal"}</span>
               </button>
             </div>
-            <div className="grid grid-cols-3 gap-1.5 text-center font-space text-[10px] font-bold">
+            <div className="grid grid-cols-3 gap-1.5 text-center font-space text-[9.5px] sm:text-[10px] font-bold">
               <div className="p-2 rounded bg-[#DCFCE7] border border-[#16A34A]/35 text-[#166534]">
                 #01 Seal Valid
               </div>
@@ -642,9 +642,9 @@ export function ProjectsSpread() {
         </div>
 
         {/* Right Page (08): RELAY Topology Diagram + RELAY Card */}
-        <div className="p-5 sm:p-7 lg:p-9 flex flex-col justify-between gap-3">
+        <div className="p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-3">
           {/* Vector Retrieval Topology Sketch */}
-          <div className="bg-white/92 backdrop-blur-sm p-3.5 rounded-xl border border-black/15 max-w-md shadow-sm space-y-2">
+          <div className="bg-white/92 backdrop-blur-sm p-3.5 rounded-xl border border-black/15 w-full max-w-2xl lg:max-w-md shadow-sm space-y-2">
             <div className="flex items-center justify-between">
               <span className="font-space text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#6B21A8]">
                 Semantic Retrieval Pipeline
@@ -653,7 +653,7 @@ export function ProjectsSpread() {
                 &lt;120ms · 98.4%
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-1.5 text-center font-space text-[10px] font-bold">
+            <div className="grid grid-cols-3 gap-1.5 text-center font-space text-[9.5px] sm:text-[10px] font-bold">
               <div className="p-2 rounded bg-[#F3E8FF] border border-[#C084FC]/40 text-[#581C87]">
                 1. Docs Chunked
               </div>
@@ -667,7 +667,7 @@ export function ProjectsSpread() {
           </div>
 
           {/* RELAY Card */}
-          <div className="bg-white/94 backdrop-blur-sm p-4 sm:p-5 rounded-xl border-2 border-[#1E293B]/20 shadow-[4px_4px_0px_rgba(139,92,246,0.22)] max-w-md space-y-2.5">
+          <div className="bg-white/94 backdrop-blur-sm p-4 sm:p-5 rounded-xl border-2 border-[#1E293B]/20 shadow-[4px_4px_0px_rgba(139,92,246,0.22)] w-full max-w-2xl lg:max-w-md space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="px-2.5 py-0.5 rounded bg-[#E9D5FF] font-space text-[10px] font-extrabold uppercase tracking-wider text-[#6B21A8]">
                 04 · AI Intelligence
@@ -728,10 +728,10 @@ export function SprintsAndStackSpread() {
     <div className="relative w-full h-full overflow-hidden">
       <ColorfulGardenSpreadArt className="notebook-parallax-art absolute inset-0 w-full h-full opacity-90 pointer-events-none" />
 
-      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 w-full h-full">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 w-full h-full">
         {/* Left Page (09): Hackathons & Sprint Cadence */}
-        <div className="p-5 sm:p-7 lg:p-9 flex flex-col justify-between gap-3 border-b md:border-b-0 border-black/10">
-          <div className="space-y-3 max-w-md">
+        <div className="p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-3 border-b lg:border-b-0 border-black/10">
+          <div className="space-y-3 w-full max-w-2xl lg:max-w-md">
             <span className="inline-block px-2.5 py-0.5 rounded bg-[#E9D5FF] font-space text-[10px] font-extrabold uppercase tracking-wider text-[#6B21A8]">
               Hackathons &amp; Sprints
             </span>
@@ -771,7 +771,7 @@ export function SprintsAndStackSpread() {
             </div>
 
             {/* 36h Sprint Timeline Note */}
-            <div className="bg-[#FFFDF7]/95 border border-black/15 rounded-lg p-2.5 flex items-center justify-between text-[10px] font-space font-bold text-[#334155]">
+            <div className="bg-[#FFFDF7]/95 border border-black/15 rounded-lg p-2.5 flex flex-wrap items-center justify-between gap-1 text-[10px] font-space font-bold text-[#334155]">
               <span className="px-2 py-0.5 rounded bg-[#E0F2FE] text-[#0369A1]">0h Scope</span>
               <span>→</span>
               <span className="px-2 py-0.5 rounded bg-[#FEF3C7] text-[#92400E]">12h Engine</span>
@@ -790,8 +790,8 @@ export function SprintsAndStackSpread() {
         </div>
 
         {/* Right Page (10): Clean Streamlined Core Stack + Architecture Pairing */}
-        <div className="p-5 sm:p-7 lg:p-9 flex flex-col justify-between gap-3">
-          <div className="bg-white/92 backdrop-blur-sm p-4 sm:p-5 rounded-xl border border-black/15 shadow-sm max-w-md space-y-3.5">
+        <div className="p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-3">
+          <div className="bg-white/92 backdrop-blur-sm p-4 sm:p-5 rounded-xl border border-black/15 shadow-sm w-full max-w-2xl lg:max-w-md space-y-3.5">
             <div>
               <span className="inline-block px-2.5 py-0.5 rounded bg-[#A7F3D0] font-space text-[10px] font-extrabold uppercase tracking-wider text-[#065F46] mb-1">
                 Core Stack
@@ -823,12 +823,26 @@ export function SprintsAndStackSpread() {
           </div>
 
           {/* System Pairing Sketch */}
-          <div className="bg-white/90 backdrop-blur-sm p-3.5 rounded-xl border border-black/15 max-w-md shadow-sm space-y-1.5">
-            <div className="font-space text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#0F172A]">
-              How They Connect
+          <div className="bg-white/90 backdrop-blur-sm p-3.5 rounded-xl border border-black/15 w-full max-w-2xl lg:max-w-md shadow-sm space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-space text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#0F172A]">
+                How They Connect
+              </div>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 36 36"
+                className="w-6 h-6 text-[#B45309]/35 shrink-0 pointer-events-none"
+                fill="none"
+              >
+                <circle cx="18" cy="18" r="13" stroke="currentColor" strokeWidth="2.2" strokeDasharray="52 8 18 5" />
+                <circle cx="19" cy="17.5" r="10.5" stroke="currentColor" strokeWidth="0.9" opacity="0.55" />
+              </svg>
             </div>
             <p className="font-inter text-[11px] text-[#334155] leading-relaxed">
               <strong>Next.js + Tailwind</strong> interfaces talk to low-latency <strong>Go / FastAPI</strong> services backed by <strong>PostgreSQL, Vector DBs, and PyTorch/OpenCV</strong> pipelines.
+            </p>
+            <p className="font-mono italic text-[10px] text-[#78350F]/75 pt-0.5">
+              — Sketched over late-night builds &amp; cutting chai in Ahmedabad.
             </p>
           </div>
 
@@ -908,14 +922,14 @@ export function ContactSpread({ onCloseBook }: { onCloseBook: () => void }) {
     <div className="relative w-full h-full overflow-hidden">
       <ColorfulGardenSpreadArt className="notebook-parallax-art absolute inset-0 w-full h-full opacity-95 pointer-events-none" />
 
-      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 w-full h-full">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 w-full h-full">
         {/* Left Page (11): Himang's Contact Info + Availability Stamp */}
-        <div className="p-5 sm:p-7 lg:p-9 flex flex-col justify-between gap-3 border-b md:border-b-0 border-black/10">
-          <div className="bg-white/92 backdrop-blur-sm p-4 sm:p-5 rounded-xl border border-black/15 shadow-sm max-w-md space-y-3">
+        <div className="p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-3 border-b lg:border-b-0 border-black/10">
+          <div className="bg-white/92 backdrop-blur-sm p-4 sm:p-5 rounded-xl border border-black/15 shadow-sm w-full max-w-2xl lg:max-w-md space-y-3">
             <span className="inline-block px-2.5 py-0.5 rounded bg-[#FED7AA] font-space text-[10px] font-extrabold uppercase tracking-wider text-[#9A3412]">
               Let&apos;s Connect
             </span>
-            <h3 className="font-space font-extrabold text-2xl text-[#0F172A] leading-tight">
+            <h3 className="font-space font-extrabold text-xl sm:text-2xl text-[#0F172A] leading-tight">
               Let&apos;s start designing your project
             </h3>
             <p className="font-inter text-xs text-[#334155] leading-relaxed">
@@ -955,7 +969,7 @@ export function ContactSpread({ onCloseBook }: { onCloseBook: () => void }) {
           </div>
 
           {/* Availability & Timezone Card */}
-          <div className="bg-white/90 backdrop-blur-sm p-3.5 rounded-xl border border-black/15 max-w-md shadow-sm flex items-center justify-between gap-3 text-xs">
+          <div className="bg-white/90 backdrop-blur-sm p-3.5 rounded-xl border border-black/15 w-full max-w-2xl lg:max-w-md shadow-sm flex items-center justify-between gap-3 text-xs">
             <div>
               <div className="font-space font-extrabold text-[#0F172A]">
                 Ahmedabad, Gujarat, India
@@ -978,16 +992,28 @@ export function ContactSpread({ onCloseBook }: { onCloseBook: () => void }) {
 
         {/* Right Page (12): Lined Notebook Contact Form + Close Notebook Trigger */}
         <div
-          className="p-5 sm:p-7 lg:p-9 flex flex-col justify-between gap-3"
+          className="p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-3"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="bg-white/94 backdrop-blur-sm p-4 sm:p-5 rounded-xl border border-black/15 shadow-sm max-w-md space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="font-space text-xs font-extrabold uppercase tracking-wider text-[#0F172A]">
-                Write a Note
+          <div className="bg-white/94 backdrop-blur-sm p-4 sm:p-5 rounded-xl border border-black/15 shadow-sm w-full max-w-2xl lg:max-w-md space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 font-space text-xs font-extrabold uppercase tracking-wider text-[#0F172A]">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="w-4 h-4 text-[#64748B] -rotate-12 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                </svg>
+                <span>Write a Note</span>
               </span>
-              <span className="font-inter text-[11px] text-[#64748B]">
-                Direct Inbox
+              <span className="font-mono italic text-[10px] sm:text-[11px] text-[#64748B]">
+                Direct Inbox · Pinned
               </span>
             </div>
 

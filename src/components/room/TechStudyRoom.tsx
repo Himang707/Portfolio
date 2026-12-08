@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useEffect, useRef, useState, useCallback } from "react";
+import Image from "next/image";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { BookOpen, Eye, RotateCcw, Sparkles, Sun } from "lucide-react";
+import { BookOpen, Eye, RotateCcw, Sun } from "lucide-react";
 import {
   createWoodFloorTextures,
   createPlasterBumpMap,
@@ -30,6 +31,15 @@ interface TechStudyRoomProps {
 }
 
 type CameraPreset = "overview" | "desk" | "window";
+
+const getResponsiveFov = (w: number, h: number) => {
+  const aspect = Math.max(0.35, w / Math.max(1, h));
+  if (aspect >= 1) return 45;
+  return Math.min(72, Math.round(45 / Math.pow(aspect, 0.42)));
+};
+
+const getResponsiveDpr = (w: number) =>
+  Math.min(window.devicePixelRatio || 1, w < 768 ? 1.65 : 2);
 
 const PRESETS: Record<
   CameraPreset,
@@ -344,7 +354,8 @@ export default function TechStudyRoom({ onOpenNotebook }: TechStudyRoomProps) {
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || window.innerHeight;
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(getResponsiveDpr(width));
+    renderer.domElement.style.touchAction = "none";
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -362,7 +373,12 @@ export default function TechStudyRoom({ onOpenNotebook }: TechStudyRoomProps) {
     scene.environment = envRT.texture;
     scene.environmentIntensity = 0.45;
 
-    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 40);
+    const camera = new THREE.PerspectiveCamera(
+      getResponsiveFov(width, height),
+      width / height,
+      0.1,
+      40
+    );
     camera.position.set(...PRESETS.overview.pos);
     cameraRef.current = camera;
 
@@ -370,7 +386,11 @@ export default function TechStudyRoom({ onOpenNotebook }: TechStudyRoomProps) {
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
     controls.enablePan = false;
-    controls.target.set(...PRESETS.overview.target);
+    if (width < height) {
+      controls.target.set(-0.68, 1.08, -0.95);
+    } else {
+      controls.target.set(...PRESETS.overview.target);
+    }
     controls.minDistance = 1.25;
     controls.maxDistance = 4.9;
     controls.minPolarAngle = Math.PI * 0.2;
@@ -964,6 +984,43 @@ export default function TechStudyRoom({ onOpenNotebook }: TechStudyRoomProps) {
     dresserPlantB.position.set(-2.12, 1.56, -2.35);
     scene.add(dresserPlantB);
 
+    // Framed Back-Wall Corkboard with Pinned Polaroids & Sticky Notes
+    const corkGroup = new THREE.Group();
+    corkGroup.position.set(-2.35, 2.38, -2.785);
+    const corkFrame = new THREE.Mesh(
+      new RoundedBoxGeometry(0.76, 0.52, 0.024, 2, 0.005),
+      new THREE.MeshStandardMaterial({ color: "#6E3A3C", roughness: 0.52 })
+    );
+    corkGroup.add(corkFrame);
+    const corkBoard = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.69, 0.45),
+      new THREE.MeshStandardMaterial({ color: "#B88B58", roughness: 0.92 })
+    );
+    corkBoard.position.z = 0.013;
+    corkGroup.add(corkBoard);
+    [
+      { x: -0.2, y: 0.06, w: 0.14, h: 0.16, rot: 0.09, col: "#FFFDF7", pin: "#E11D48" },
+      { x: 0.01, y: 0.09, w: 0.11, h: 0.11, rot: -0.07, col: "#FDE68A", pin: "#0284C7" },
+      { x: 0.19, y: 0.04, w: 0.15, h: 0.17, rot: -0.1, col: "#FFFDF7", pin: "#16A34A" },
+      { x: -0.1, y: -0.11, w: 0.12, h: 0.1, rot: -0.05, col: "#BAE6FD", pin: "#D97706" },
+      { x: 0.09, y: -0.1, w: 0.12, h: 0.1, rot: 0.08, col: "#FECDD3", pin: "#7C3AED" },
+    ].forEach((item) => {
+      const card = new THREE.Mesh(
+        new THREE.PlaneGeometry(item.w, item.h),
+        new THREE.MeshStandardMaterial({ color: item.col, roughness: 0.72 })
+      );
+      card.position.set(item.x, item.y, 0.016);
+      card.rotation.z = item.rot;
+      corkGroup.add(card);
+      const pinHead = new THREE.Mesh(
+        new THREE.SphereGeometry(0.01, 8, 8),
+        new THREE.MeshStandardMaterial({ color: item.pin, roughness: 0.35 })
+      );
+      pinHead.position.set(item.x, item.y + item.h * 0.38, 0.022);
+      corkGroup.add(pinHead);
+    });
+    scene.add(corkGroup);
+
     // ── LEFT WALL: REALISTIC BEVELED STUDY DESK, TECH GEAR & HERO NOTEBOOK ──
     const studyDesk = new THREE.Group();
     scene.add(studyDesk);
@@ -1103,6 +1160,11 @@ export default function TechStudyRoom({ onOpenNotebook }: TechStudyRoomProps) {
     laptopLid.castShadow = true;
     laptopGroup.add(laptopLid);
     studyDesk.add(laptopGroup);
+
+    // Subtle Cyan Screen Glow Casting onto Desk & Notebook Edge
+    const screenGlow = new THREE.PointLight("#7DD3FC", 0.42, 1.35, 1.8);
+    screenGlow.position.set(-2.98, 1.02, -1.08);
+    studyDesk.add(screenGlow);
 
     // Curved Power Cable from Laptop
     const cableCurve = new THREE.CatmullRomCurve3([
@@ -1670,8 +1732,10 @@ export default function TechStudyRoom({ onOpenNotebook }: TechStudyRoomProps) {
       if (!container) return;
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
+      camera.fov = getResponsiveFov(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getResponsiveDpr(w));
       renderer.setSize(w, h);
     };
     window.addEventListener("resize", onResize);
@@ -1830,7 +1894,7 @@ export default function TechStudyRoom({ onOpenNotebook }: TechStudyRoomProps) {
   }
 
   return (
-    <div className="relative w-screen h-[100dvh] overflow-hidden bg-[#2A1E35] select-none">
+    <div className="relative w-full h-[100dvh] overflow-hidden bg-[#2A1E35] select-none">
       <div ref={mountRef} className="w-full h-full" />
 
       <button
@@ -1841,63 +1905,66 @@ export default function TechStudyRoom({ onOpenNotebook }: TechStudyRoomProps) {
           display: "none",
           transform: "translate(-50%, -100%)",
         }}
-        className={`absolute z-20 items-center gap-1.5 px-3 py-1.5 rounded-full border font-space text-[11px] font-extrabold shadow-lg transition-transform cursor-pointer ${
+        className={`absolute z-20 items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border font-space text-[10px] sm:text-[11px] font-extrabold whitespace-nowrap shadow-lg transition-transform cursor-pointer ${
           isHoveringNotebook
             ? "bg-[#FFD166] text-[#0F172A] border-[#0F172A] scale-110"
             : "bg-[#2A1E35]/85 backdrop-blur-md text-white border-[#FFD166]/80 hover:bg-[#FFD166] hover:text-[#0F172A]"
         } ${isZoomingIn ? "opacity-0 pointer-events-none" : "opacity-100"}`}
       >
-        <BookOpen className="w-3.5 h-3.5" />
-        <span>Click Notebook to Open</span>
+        <BookOpen className="w-3.5 h-3.5 shrink-0" />
+        <span className="sm:hidden">Tap Notebook</span>
+        <span className="hidden sm:inline">Click Notebook to Open</span>
       </button>
 
-      <header className="pointer-events-none absolute top-4 inset-x-4 sm:inset-x-6 flex flex-wrap items-start justify-between gap-3 z-30">
-        <div className="pointer-events-auto bg-[#2A1E35]/75 backdrop-blur-md border border-white/15 rounded-xl px-4 py-2.5 text-white shadow-lg">
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#FFD166]" />
-            <span className="font-space font-extrabold text-sm tracking-wide">
-              Himang Panchal · 3D Study Room
-            </span>
-          </div>
-          <p className="font-inter text-[11px] text-amber-100/80 mt-0.5">
-            Drag to explore the 3D room · Scroll to zoom · Click the notebook on the study table
-          </p>
+      <header className="pointer-events-none absolute top-3 sm:top-4 pt-[env(safe-area-inset-top)] inset-x-3 sm:inset-x-6 flex flex-wrap items-center justify-between gap-2 sm:gap-3 z-30">
+        <div className="pointer-events-auto inline-flex items-center gap-2.5 bg-[#2A1E35]/75 backdrop-blur-md border border-white/15 rounded-xl px-3 py-1.5 sm:px-3.5 sm:py-2 text-white shadow-lg">
+          <Image
+            src="/images/hp-logo-white.png"
+            alt="Himang Panchal logo"
+            width={36}
+            height={36}
+            className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0"
+          />
+          <span className="font-space font-extrabold text-sm sm:text-base tracking-wide">
+            Himang Panchal
+          </span>
         </div>
 
         <button
           type="button"
           onClick={triggerNotebookOpen}
-          className="pointer-events-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFD166] hover:bg-[#FDE047] text-[#0F172A] font-space font-extrabold text-xs sm:text-sm shadow-[0_10px_25px_rgba(255,209,102,0.3)] border border-black/20 transition-transform hover:-translate-y-0.5 cursor-pointer"
+          className="pointer-events-auto inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-[#FFD166] hover:bg-[#FDE047] text-[#0F172A] font-space font-extrabold text-xs sm:text-sm shadow-[0_10px_25px_rgba(255,209,102,0.3)] border border-black/20 transition-transform hover:-translate-y-0.5 cursor-pointer"
         >
-          <BookOpen className="w-4 h-4" />
-          <span>Open Notebook on Table →</span>
+          <BookOpen className="w-4 h-4 shrink-0" />
+          <span className="sm:hidden">Open Notebook →</span>
+          <span className="hidden sm:inline">Open Notebook on Table →</span>
         </button>
       </header>
 
-      <div className="pointer-events-none absolute bottom-5 inset-x-4 flex justify-center z-30">
-        <div className="pointer-events-auto inline-flex items-center gap-1.5 bg-[#2A1E35]/80 backdrop-blur-md border border-white/15 rounded-full p-1.5 shadow-xl">
+      <div className="pointer-events-none absolute bottom-3 sm:bottom-5 pb-[env(safe-area-inset-bottom)] inset-x-3 sm:inset-x-4 flex justify-center z-30">
+        <div className="pointer-events-auto max-w-full overflow-x-auto inline-flex items-center gap-1 sm:gap-1.5 bg-[#2A1E35]/80 backdrop-blur-md border border-white/15 rounded-full p-1 sm:p-1.5 shadow-xl">
           <button
             type="button"
             onClick={() => flyToPreset("overview")}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full hover:bg-white/15 text-white font-space text-xs font-bold transition-colors cursor-pointer"
+            className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full hover:bg-white/15 text-white font-space text-[11px] sm:text-xs font-bold transition-colors cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-[#38BDF8]" />
+            <RotateCcw className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
             <span>{PRESETS.overview.label}</span>
           </button>
           <button
             type="button"
             onClick={() => flyToPreset("desk")}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full hover:bg-white/15 text-white font-space text-xs font-bold transition-colors cursor-pointer"
+            className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full hover:bg-white/15 text-white font-space text-[11px] sm:text-xs font-bold transition-colors cursor-pointer"
           >
-            <Eye className="w-3.5 h-3.5 text-[#FFD166]" />
+            <Eye className="w-3.5 h-3.5 text-[#FFD166] shrink-0" />
             <span>{PRESETS.desk.label}</span>
           </button>
           <button
             type="button"
             onClick={() => flyToPreset("window")}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full hover:bg-white/15 text-white font-space text-xs font-bold transition-colors cursor-pointer"
+            className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full hover:bg-white/15 text-white font-space text-[11px] sm:text-xs font-bold transition-colors cursor-pointer"
           >
-            <Sun className="w-3.5 h-3.5 text-[#FB923C]" />
+            <Sun className="w-3.5 h-3.5 text-[#FB923C] shrink-0" />
             <span>{PRESETS.window.label}</span>
           </button>
         </div>

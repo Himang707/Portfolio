@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { ArrowRight, RotateCcw } from "lucide-react";
-import { IntroBotanicalArt } from "./NotebookArtwork";
 import { NOTEBOOK_SPREADS } from "./NotebookSpreads";
 
 /**
@@ -121,6 +121,154 @@ export function DeskFlatLayProps() {
 }
 
 /**
+ * Shared physical front-cover artwork & details face so ClosedFrontCover and the
+ * 3D swinging cover leaf stay pixel-identical at every frame of the flip.
+ */
+export function FrontCoverFace({
+  sheen,
+  interactive = false,
+}: {
+  sheen?: { gx: number; gy: number };
+  interactive?: boolean;
+}) {
+  return (
+    <div className="relative w-full h-full bg-[#FCFBF7] rounded-l-[6px] rounded-r-[14px] border-2 border-[#1E293B] overflow-hidden flex flex-col justify-between select-none">
+      {/* Left Cloth Spine Binding Band */}
+      <div className="absolute inset-y-0 left-0 w-7 sm:w-9 bg-[#1E293B] z-30 flex flex-col justify-between py-6 items-center">
+        <span className="w-4 h-px bg-white/25" />
+        <span className="font-space text-[9px] font-bold tracking-[0.3em] uppercase text-white/60 [writing-mode:vertical-rl] rotate-180">
+          HIMANG PANCHAL · 2026
+        </span>
+        <span className="w-4 h-px bg-white/25" />
+      </div>
+
+      {/* Right Vertical Elastic Closure Strap */}
+      <div className="absolute inset-y-0 right-5 sm:right-6 w-3 bg-[#E11D48] shadow-inner z-30 opacity-90" />
+
+      {/* Subtle Paper Dot Grid on Cover */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none opacity-40"
+        style={{
+          backgroundImage: "radial-gradient(#94A3B8 1px, transparent 1px)",
+          backgroundSize: "18px 18px",
+        }}
+      />
+
+      {/* Interactive 3D Cover Gloss Light Sheen */}
+      {sheen && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none z-20 transition-opacity duration-200"
+          style={{
+            background: `radial-gradient(circle at ${sheen.gx}% ${sheen.gy}%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.08) 38%, transparent 72%)`,
+          }}
+        />
+      )}
+
+      {/* Top Cover Title Plaque */}
+      <div className="relative z-20 pl-10 sm:pl-14 pr-10 sm:pr-11 pt-4 sm:pt-7 space-y-1.5 sm:space-y-2.5">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-md bg-[#FFD166] border border-black/20 flex items-center justify-center p-0.5 shadow-sm shrink-0">
+            <Image
+              src="/images/hp-logo-dark.png"
+              alt="HP Logo"
+              width={24}
+              height={24}
+              className="w-full h-full object-contain"
+            />
+          </span>
+          <div className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 rounded bg-[#FFD166] border border-black/20 font-space text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#1E1B18]">
+            <span>Field Notebook</span>
+            <span>·</span>
+            <span>@himang707</span>
+          </div>
+        </div>
+
+        <div>
+          <h1 className="font-space font-extrabold text-2xl sm:text-3xl xl:text-4xl tracking-tight text-[#0F172A] leading-tight">
+            Himang Panchal
+          </h1>
+          <p className="font-inter text-[11px] sm:text-xs text-[#334155] font-semibold mt-0.5">
+            Frontend Developer &amp; AI/ML Enthusiast
+          </p>
+          <p className="font-inter text-[10px] sm:text-[11px] text-[#475569] truncate">
+            Rai University &apos;29 · Ahmedabad · himangpanchal707@gmail.com
+          </p>
+        </div>
+
+        {/* Colorful Quick Cover Tags */}
+        <div className="flex flex-wrap gap-1 sm:gap-1.5">
+          <span className="px-1.5 sm:px-2 py-0.5 rounded bg-[#E0F2FE] border border-[#0284C7]/30 font-space text-[9px] sm:text-[10px] font-bold text-[#0369A1]">
+            React &amp; Next.js
+          </span>
+          <span className="px-1.5 sm:px-2 py-0.5 rounded bg-[#FFE4E6] border border-[#FB7185]/40 font-space text-[9px] sm:text-[10px] font-bold text-[#9F1239]">
+            Go Auth (Udyra)
+          </span>
+          <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-[#DCFCE7] border border-[#16A34A]/30 font-space text-[10px] font-bold text-[#166534]">
+            SIH-2026 &amp; CV
+          </span>
+        </div>
+      </div>
+
+      {/* Brass corner guard + Woven bookmark ribbon */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-2 right-2 w-5 h-5 border-t-2 border-r-2 border-[#D97706]/55 rounded-tr-[6px] z-30"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 right-10 w-3.5 h-8 bg-[#E11D48] shadow-sm z-30 rounded-t-[2px] [clip-path:polygon(0_0,100%_0,100%_100%,50%_72%,0_100%)]"
+      />
+
+      {/* Taped Portfolio Craft-Mat Art Plate + Open Trigger Pill */}
+      <div className="relative z-20 flex-1 min-h-0 flex flex-col justify-end gap-2 sm:gap-2.5 pl-10 sm:pl-14 pr-10 sm:pr-11 pb-3 sm:pb-5 pt-2">
+        <div className="relative w-full max-w-[330px] mx-auto aspect-[736/520] shrink min-h-0">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-1.5 left-4 w-9 sm:w-11 h-3 bg-[#FDE68A]/85 border border-black/15 -rotate-6 z-20"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-1.5 right-4 w-9 sm:w-11 h-3 bg-[#BAE6FD]/85 border border-black/15 rotate-6 z-20"
+          />
+          <div className="w-full h-full rounded-lg overflow-hidden border-2 border-[#1E293B] shadow-[4px_5px_0px_rgba(15,23,42,0.2)] bg-[#1B4332]">
+            <Image
+              src="/images/notebook-cover-art.jpg"
+              alt="Himang Panchal Creative Portfolio Illustration"
+              width={736}
+              height={520}
+              priority
+              className={`w-full h-full object-cover ${
+                interactive ? "transition-transform duration-500 group-hover:scale-[1.03]" : ""
+              }`}
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-col items-center gap-1 relative z-30 shrink-0">
+          <p className="font-mono text-[9px] sm:text-[10px] italic text-[#475569]/90 tracking-wide text-center">
+            Handwritten field notes · chai &amp; late nights
+          </p>
+          <span
+            className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#1E293B] text-white font-space text-[11px] sm:text-xs font-bold tracking-wider uppercase shadow-[3px_3px_0px_#FFD166] transition-colors ${
+              interactive ? "group-hover:bg-[#0284C7]" : ""
+            }`}
+          >
+            <span>Open Notebook</span>
+            <ArrowRight
+              className={`w-3.5 h-3.5 transition-transform ${
+                interactive ? "group-hover:translate-x-1" : ""
+              }`}
+            />
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
  * Closed Front Cover (Opening State 0) with 3D mouse-tilt depth & light sheen
  */
 export function ClosedFrontCover({
@@ -142,8 +290,8 @@ export function ClosedFrontCover({
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;
     setTilt({
-      rx: (0.5 - y) * 7,
-      ry: (x - 0.5) * 9,
+      rx: (0.5 - y) * 6,
+      ry: (x - 0.5) * 7,
       gx: x * 100,
       gy: y * 100,
     });
@@ -164,17 +312,17 @@ export function ClosedFrontCover({
               }
             : undefined
         }
-        className="relative flex items-stretch"
+        className="relative flex items-stretch w-[88vw] max-w-[390px] sm:w-[86vw] sm:max-w-[460px] lg:w-full lg:max-w-none h-[min(76dvh,640px)] min-h-[360px] sm:min-h-[460px] lg:h-full"
       >
         {/* Protruding Colorful Tabs Peeking Out Right Edge of Closed Notebook */}
-        <div className="hidden sm:flex flex-col justify-center gap-2 absolute top-6 bottom-6 left-[calc(100%-6px)] z-10">
+        <div className="hidden sm:flex flex-col justify-center gap-2 lg:gap-2.5 absolute top-6 bottom-6 left-[calc(100%-6px)] z-10">
           {NOTEBOOK_SPREADS.map((tab, idx) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => onJumpTo(idx)}
               style={{ backgroundColor: tab.tabColor, color: tab.tabText }}
-              className="pl-3 pr-2.5 py-1.5 rounded-r-md border-y border-r border-black/20 font-space text-[10px] font-extrabold shadow-[2px_2px_0px_rgba(15,23,42,0.18)] hover:translate-x-1.5 transition-transform cursor-pointer whitespace-nowrap"
+              className="pl-3 pr-2.5 lg:pl-3.5 lg:pr-3 py-1.5 lg:py-2 rounded-r-md border-y border-r border-black/20 font-space text-[10px] lg:text-xs font-extrabold shadow-[2px_2px_0px_rgba(15,23,42,0.18)] hover:translate-x-1.5 transition-transform cursor-pointer whitespace-nowrap"
             >
               {tab.label}
             </button>
@@ -192,83 +340,11 @@ export function ClosedFrontCover({
               onOpen();
             }
           }}
-          className={`relative z-20 w-[86vw] max-w-[430px] sm:max-w-[470px] h-[72dvh] max-h-[640px] min-h-[470px] bg-[#FCFBF7] rounded-l-[6px] rounded-r-[14px] shadow-[0_28px_65px_rgba(15,23,42,0.28),8px_8px_0px_#E6DEC8,12px_12px_0px_#1E293B] border-2 border-[#1E293B] overflow-hidden flex flex-col justify-between cursor-pointer group select-none transition-all duration-500 ${
-            isOpening ? "animate-cover-swing-open" : "hover:-translate-y-1"
+          className={`relative z-20 w-full h-full rounded-l-[6px] rounded-r-[14px] shadow-[0_24px_58px_rgba(15,23,42,0.28),8px_8px_0px_#E6DEC8,12px_12px_0px_#1E293B] hover:shadow-[0_28px_66px_rgba(15,23,42,0.34),8px_8px_0px_#E6DEC8,12px_12px_0px_#1E293B] cursor-pointer group select-none transition-shadow duration-300 ${
+            isOpening ? "animate-cover-swing-open" : ""
           }`}
         >
-          {/* Left Cloth Spine Binding Band */}
-          <div className="absolute inset-y-0 left-0 w-7 sm:w-9 bg-[#1E293B] z-30 flex flex-col justify-between py-6 items-center">
-            <span className="w-4 h-px bg-white/25" />
-            <span className="font-space text-[9px] font-bold tracking-[0.3em] uppercase text-white/60 [writing-mode:vertical-rl] rotate-180">
-              HIMANG PANCHAL · 2026
-            </span>
-            <span className="w-4 h-px bg-white/25" />
-          </div>
-
-          {/* Right Vertical Elastic Closure Strap */}
-          <div className="absolute inset-y-0 right-5 sm:right-6 w-3 bg-[#E11D48] shadow-inner z-30 opacity-90" />
-
-          {/* Subtle Paper Dot Grid on Cover */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 pointer-events-none opacity-40"
-            style={{
-              backgroundImage: "radial-gradient(#94A3B8 1px, transparent 1px)",
-              backgroundSize: "18px 18px",
-            }}
-          />
-
-          {/* Interactive 3D Cover Gloss Light Sheen */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 pointer-events-none z-20 transition-opacity duration-200"
-            style={{
-              background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.08) 38%, transparent 72%)`,
-            }}
-          />
-
-          {/* Top Cover Title Plaque */}
-          <div className="relative z-20 pl-11 sm:pl-14 pr-10 pt-8 sm:pt-10 space-y-3">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#FFD166] border border-black/20 font-space text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#1E1B18]">
-              <span>Field Notebook</span>
-              <span>·</span>
-              <span>@himang707</span>
-            </div>
-
-            <h1 className="font-space font-extrabold text-3xl sm:text-5xl tracking-tight text-[#0F172A] leading-[0.95]">
-              Himang
-              <br />
-              Panchal
-            </h1>
-
-            <p className="font-inter text-xs sm:text-sm text-[#334155] font-medium">
-              Frontend Developer &amp; AI/ML Enthusiast
-            </p>
-
-            {/* Colorful Quick Cover Tags */}
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              <span className="px-2 py-0.5 rounded bg-[#E0F2FE] border border-[#0284C7]/30 font-space text-[10px] font-bold text-[#0369A1]">
-                React &amp; Next.js
-              </span>
-              <span className="px-2 py-0.5 rounded bg-[#FFE4E6] border border-[#FB7185]/40 font-space text-[10px] font-bold text-[#9F1239]">
-                Go Auth (Udyra)
-              </span>
-              <span className="px-2 py-0.5 rounded bg-[#DCFCE7] border border-[#16A34A]/30 font-space text-[10px] font-bold text-[#166534]">
-                Computer Vision
-              </span>
-            </div>
-          </div>
-
-          {/* Open Trigger Pill + Botanical Artwork */}
-          <div className="relative z-20 flex-1 flex flex-col justify-end pl-7 sm:pl-9">
-            <div className="flex justify-center pb-2 relative z-30">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1E293B] group-hover:bg-[#0284C7] text-white font-space text-xs font-bold tracking-wider uppercase shadow-[3px_3px_0px_#FFD166] transition-all">
-                <span>Open Notebook</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-              </span>
-            </div>
-            <IntroBotanicalArt className="w-full h-36 sm:h-48 object-cover shrink-0" />
-          </div>
+          <FrontCoverFace sheen={{ gx: tilt.gx, gy: tilt.gy }} interactive />
         </div>
       </div>
     </div>
@@ -276,47 +352,55 @@ export function ClosedFrontCover({
 }
 
 /**
- * Closed Back Cover (Closing State)
+ * Shared Back Cover face used both at rest and during smooth 3D closing turns.
  */
-export function ClosedBackCover({
+export function BackCoverFace({
+  interactive = false,
   onReopen,
   onRestart,
 }: {
-  onReopen: () => void;
-  onRestart: () => void;
+  interactive?: boolean;
+  onReopen?: () => void;
+  onRestart?: () => void;
 }) {
   return (
-    <div className="relative z-20 flex items-center justify-center w-full h-full">
-      <div className="relative w-[86vw] max-w-[430px] sm:max-w-[470px] h-[72dvh] max-h-[640px] min-h-[470px] bg-[#1E293B] text-[#F8FAFC] rounded-r-[6px] rounded-l-[14px] shadow-[0_28px_65px_rgba(15,23,42,0.34),-8px_8px_0px_#E6DEC8,-12px_12px_0px_#0F172A] border-2 border-[#0F172A] overflow-hidden flex flex-col justify-between p-8 sm:p-10 select-none animate-book-close">
-        {/* Right Cloth Spine Binding */}
-        <div className="absolute inset-y-0 right-0 w-7 sm:w-9 bg-[#0F172A] flex items-center justify-center">
-          <span className="font-space text-[9px] font-bold tracking-[0.3em] uppercase text-white/45 [writing-mode:vertical-rl]">
-            BACK COVER · EDITION 2026
-          </span>
+    <div className="relative w-full h-full bg-[#1E293B] text-[#F8FAFC] rounded-r-[6px] rounded-l-[14px] shadow-[0_28px_65px_rgba(15,23,42,0.34),-8px_8px_0px_#E6DEC8,-12px_12px_0px_#0F172A] border-2 border-[#0F172A] overflow-hidden flex flex-col justify-between p-5 sm:p-8 lg:p-9 select-none">
+      {/* Right Cloth Spine Binding */}
+      <div className="absolute inset-y-0 right-0 w-7 sm:w-9 bg-[#0F172A] flex items-center justify-center">
+        <span className="font-space text-[9px] font-bold tracking-[0.3em] uppercase text-white/45 [writing-mode:vertical-rl]">
+          BACK COVER · EDITION 2026
+        </span>
+      </div>
+
+      {/* Left Vertical Coral Elastic Strap */}
+      <div className="absolute inset-y-0 left-5 sm:left-6 w-3 bg-[#E11D48] opacity-90" />
+
+      <div className="pl-8 pr-8 flex items-center justify-between text-[10px] font-space uppercase tracking-[0.22em] text-[#94A3B8]">
+        <span>Colophon</span>
+        <span>@himang707</span>
+      </div>
+
+      <div className="pl-8 pr-8 my-auto space-y-5 text-center">
+        <div className="w-12 h-12 rounded-full bg-[#FFD166] text-[#0F172A] flex items-center justify-center p-1.5 mx-auto shadow-[3px_3px_0px_#E11D48]">
+          <Image
+            src="/images/hp-logo-dark.png"
+            alt="Himang Panchal logo"
+            width={36}
+            height={36}
+            className="w-full h-full object-contain"
+          />
         </div>
 
-        {/* Left Vertical Coral Elastic Strap */}
-        <div className="absolute inset-y-0 left-5 sm:left-6 w-3 bg-[#E11D48] opacity-90" />
-
-        <div className="pl-8 pr-8 flex items-center justify-between text-[10px] font-space uppercase tracking-[0.22em] text-[#94A3B8]">
-          <span>Colophon</span>
-          <span>@himang707</span>
+        <div>
+          <h2 className="font-space font-extrabold text-2xl sm:text-3xl text-white">
+            Thanks for reading.
+          </h2>
+          <p className="font-inter text-xs sm:text-sm text-[#CBD5E1] mt-2 leading-relaxed max-w-xs mx-auto">
+            Frontend Developer &amp; AI/ML Enthusiast · Ahmedabad, Gujarat, India · Rai University &apos;29
+          </p>
         </div>
 
-        <div className="pl-8 pr-8 my-auto space-y-5 text-center">
-          <div className="w-12 h-12 rounded-full bg-[#FFD166] text-[#0F172A] font-space font-black text-sm tracking-wider flex items-center justify-center mx-auto shadow-[3px_3px_0px_#E11D48]">
-            HP
-          </div>
-
-          <div>
-            <h2 className="font-space font-extrabold text-2xl sm:text-3xl text-white">
-              Thanks for reading.
-            </h2>
-            <p className="font-inter text-xs sm:text-sm text-[#CBD5E1] mt-2 leading-relaxed max-w-xs mx-auto">
-              Frontend Developer &amp; AI/ML Enthusiast · Ahmedabad, Gujarat, India · Rai University &apos;29
-            </p>
-          </div>
-
+        {interactive && onReopen && onRestart && (
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <button
               type="button"
@@ -334,11 +418,30 @@ export function ClosedBackCover({
               <span>Back to Front Cover</span>
             </button>
           </div>
-        </div>
+        )}
+      </div>
 
-        <div className="pl-8 pr-8 text-center font-inter text-[11px] text-[#94A3B8]">
-          © {new Date().getFullYear()} Himang Panchal · himangpanchal707@gmail.com
-        </div>
+      <div className="pl-8 pr-8 text-center font-inter text-[11px] text-[#94A3B8]">
+        © {new Date().getFullYear()} Himang Panchal · himangpanchal707@gmail.com
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Closed Back Cover (Closing State)
+ */
+export function ClosedBackCover({
+  onReopen,
+  onRestart,
+}: {
+  onReopen: () => void;
+  onRestart: () => void;
+}) {
+  return (
+    <div className="relative z-20 flex items-center justify-center w-full h-full">
+      <div className="relative w-[88vw] max-w-[390px] sm:w-[86vw] sm:max-w-[460px] lg:w-full lg:max-w-none h-[min(76dvh,640px)] min-h-[360px] sm:min-h-[460px] lg:h-full">
+        <BackCoverFace interactive onReopen={onReopen} onRestart={onRestart} />
       </div>
     </div>
   );

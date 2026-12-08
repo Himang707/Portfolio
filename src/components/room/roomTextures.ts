@@ -488,6 +488,22 @@ export function createNotebookCoverTexture(): THREE.CanvasTexture {
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
+
+  if (typeof window !== "undefined") {
+    const coverImg = new window.Image();
+    coverImg.onload = () => {
+      const c = canvas.getContext("2d");
+      if (!c) return;
+      c.save();
+      c.fillStyle = "#1E293B";
+      c.fillRect(72, 304, 376, 268);
+      c.drawImage(coverImg, 76, 308, 368, 260);
+      c.restore();
+      tex.needsUpdate = true;
+    };
+    coverImg.src = "/images/notebook-cover-art.jpg";
+  }
+
   return tex;
 }
 

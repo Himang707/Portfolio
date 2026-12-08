@@ -18,26 +18,10 @@ const TechStudyRoom = dynamic(() => import("./room/TechStudyRoom"), {
 
 export default function PortfolioExperience() {
   const [view, setView] = useState<"room" | "notebook">("room");
-  const [autoOpen, setAutoOpen] = useState(false);
-
-  const handleOpenFromRoom = () => {
-    setAutoOpen(true);
-    setView("notebook");
-  };
-
-  const handleReturnToRoom = () => {
-    setAutoOpen(false);
-    setView("room");
-  };
 
   if (view === "notebook") {
-    return (
-      <NotebookPortfolio
-        onBackToRoom={handleReturnToRoom}
-        autoOpenOnMount={autoOpen}
-      />
-    );
+    return <NotebookPortfolio onBackToRoom={() => setView("room")} />;
   }
 
-  return <TechStudyRoom onOpenNotebook={handleOpenFromRoom} />;
+  return <TechStudyRoom onOpenNotebook={() => setView("notebook")} />;
 }
