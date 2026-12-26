@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import { NOTEBOOK_SPREADS } from "./NotebookSpreads";
+import AnimatedHpLogo from "../AnimatedHpLogo";
 
 /**
  * Tactile desk flat-lay props flanking the closed front & back covers
@@ -169,15 +170,11 @@ export function FrontCoverFace({
       {/* Top Cover Title Plaque */}
       <div className="relative z-20 pl-10 sm:pl-14 pr-10 sm:pr-11 pt-4 sm:pt-7 space-y-1.5 sm:space-y-2.5">
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-md bg-[#FFD166] border border-black/20 flex items-center justify-center p-0.5 shadow-sm shrink-0">
-            <Image
-              src="/images/hp-logo-dark.png"
-              alt="HP Logo"
-              width={24}
-              height={24}
-              className="w-full h-full object-contain"
-            />
-          </span>
+          <AnimatedHpLogo
+            variant="mark"
+            rounded="rounded-md"
+            className="w-7 h-7 sm:w-8 sm:h-8"
+          />
           <div className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 rounded bg-[#FFD166] border border-black/20 font-space text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#1E1B18]">
             <span>Field Notebook</span>
             <span>·</span>
@@ -269,51 +266,19 @@ export function FrontCoverFace({
 }
 
 /**
- * Closed Front Cover (Opening State 0) with 3D mouse-tilt depth & light sheen
+ * Closed Front Cover (Opening State 0) — crisp flat view (no 3D tilt/flip animations)
  */
 export function ClosedFrontCover({
   onOpen,
   onJumpTo,
-  isOpening,
 }: {
   onOpen: () => void;
   onJumpTo: (spreadIdx: number) => void;
-  isOpening: boolean;
+  isOpening?: boolean;
 }) {
-  const [tilt, setTilt] = React.useState({ rx: 0, ry: 0, gx: 50, gy: 35 });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width;
-    const y = (e.clientY - rect.top) / rect.height;
-    setTilt({
-      rx: (0.5 - y) * 6,
-      ry: (x - 0.5) * 7,
-      gx: x * 100,
-      gy: y * 100,
-    });
-  };
-
-  const resetTilt = () => setTilt({ rx: 0, ry: 0, gx: 50, gy: 35 });
-
   return (
     <div className="relative z-20 flex items-center justify-center w-full h-full">
-      <div
-        onMouseMove={handleMouseMove}
-        onMouseLeave={resetTilt}
-        style={
-          !isOpening
-            ? {
-                transform: `perspective(1400px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-                transition: "transform 0.18s ease-out",
-              }
-            : undefined
-        }
-        className="relative flex items-stretch w-[88vw] max-w-[390px] sm:w-[86vw] sm:max-w-[460px] lg:w-full lg:max-w-none h-[min(76dvh,640px)] min-h-[360px] sm:min-h-[460px] lg:h-full"
-      >
+      <div className="relative flex items-stretch w-[88vw] max-w-[390px] sm:w-[86vw] sm:max-w-[460px] lg:w-full lg:max-w-none h-[min(76dvh,640px)] min-h-[360px] sm:min-h-[460px] lg:h-full">
         {/* Protruding Colorful Tabs Peeking Out Right Edge of Closed Notebook */}
         <div className="hidden sm:flex flex-col justify-center gap-2 lg:gap-2.5 absolute top-6 bottom-6 left-[calc(100%-6px)] z-10">
           {NOTEBOOK_SPREADS.map((tab, idx) => (
@@ -340,11 +305,9 @@ export function ClosedFrontCover({
               onOpen();
             }
           }}
-          className={`relative z-20 w-full h-full rounded-l-[6px] rounded-r-[14px] shadow-[0_24px_58px_rgba(15,23,42,0.28),8px_8px_0px_#E6DEC8,12px_12px_0px_#1E293B] hover:shadow-[0_28px_66px_rgba(15,23,42,0.34),8px_8px_0px_#E6DEC8,12px_12px_0px_#1E293B] cursor-pointer group select-none transition-shadow duration-300 ${
-            isOpening ? "animate-cover-swing-open" : ""
-          }`}
+          className="relative z-20 w-full h-full rounded-l-[6px] rounded-r-[14px] shadow-[0_20px_48px_rgba(15,23,42,0.24),8px_8px_0px_#E6DEC8,12px_12px_0px_#1E293B] hover:shadow-[0_24px_56px_rgba(15,23,42,0.3),8px_8px_0px_#E6DEC8,12px_12px_0px_#1E293B] cursor-pointer group select-none transition-shadow duration-200"
         >
-          <FrontCoverFace sheen={{ gx: tilt.gx, gy: tilt.gy }} interactive />
+          <FrontCoverFace interactive />
         </div>
       </div>
     </div>
@@ -381,13 +344,12 @@ export function BackCoverFace({
       </div>
 
       <div className="pl-8 pr-8 my-auto space-y-5 text-center">
-        <div className="w-12 h-12 rounded-full bg-[#FFD166] text-[#0F172A] flex items-center justify-center p-1.5 mx-auto shadow-[3px_3px_0px_#E11D48]">
-          <Image
-            src="/images/hp-logo-dark.png"
-            alt="Himang Panchal logo"
-            width={36}
-            height={36}
-            className="w-full h-full object-contain"
+        <div className="mx-auto flex justify-center">
+          <AnimatedHpLogo
+            variant="mark"
+            rounded="rounded-2xl"
+            float
+            className="w-14 h-14 shadow-[0_8px_24px_rgba(168,85,247,0.35)]"
           />
         </div>
 

@@ -47,6 +47,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: "/images/hp-logo.png",
+    apple: "/images/hp-logo.png",
   },
 };
 
