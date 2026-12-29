@@ -35,7 +35,7 @@ export default function AnimatedHpLogo({
       {/* Breathing neon violet-to-cyan outer glow halo */}
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute -inset-[3px] ${rounded} blur-[6px] opacity-70 animate-hp-logo-glow`}
+        className={`pointer-events-none absolute -inset-[2px] ${rounded} blur-[4px] opacity-65 animate-hp-logo-glow`}
         style={{
           background:
             "linear-gradient(135deg, #A855F7 0%, #6366F1 50%, #38BDF8 100%)",

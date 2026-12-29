@@ -62,88 +62,60 @@ html, body {
   animation: notebookPrev 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* 3D Page-Only Curved Turning Animations (Nested Spine-to-Edge Strips; Book Stays Stationary) */
-@keyframes curveRootNext {
+/* Disable expensive GPU blur, pulse, drop-shadow & logo filter repaints while covers/pages rotate in 3D */
+[data-flipping="true"] .backdrop-blur-sm,
+[data-flipping="true"] .backdrop-blur-md,
+[data-flipping="true"] .backdrop-blur {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-flipping="true"] .animate-pulse,
+[data-flipping="true"] .animate-hp-logo-spin,
+[data-flipping="true"] .animate-hp-logo-glow,
+[data-flipping="true"] .animate-hp-logo-float,
+[data-flipping="true"] .animate-hp-logo-shimmer {
+  animation: none !important;
+}
+
+[data-flipping="true"] .blur-\[4px\] {
+  filter: none !important;
+}
+
+/* Single GPU-Composited Curved 3D Inner Page Turn (Zero Nested Strip Overdraw — Locked 60/120fps) */
+@keyframes singlePageNext {
   0% {
-    transform: rotateY(0deg);
+    transform: rotateY(0deg) skewY(0deg) translateZ(0);
   }
-  18% {
-    transform: rotateY(-30deg);
+  22% {
+    transform: rotateY(-34deg) skewY(-1.4deg) translateZ(0);
   }
-  44% {
-    transform: rotateY(-78deg);
+  48% {
+    transform: rotateY(-84deg) skewY(-2deg) translateZ(0);
   }
-  68% {
-    transform: rotateY(-136deg);
-  }
-  86% {
-    transform: rotateY(-169deg);
+  76% {
+    transform: rotateY(-142deg) skewY(-1deg) translateZ(0);
   }
   100% {
-    transform: rotateY(-180deg);
+    transform: rotateY(-180deg) skewY(0deg) translateZ(0);
   }
 }
 
-@keyframes curveSegNext {
+@keyframes singlePagePrev {
   0% {
-    transform: rotateY(0deg);
+    transform: rotateY(0deg) skewY(0deg) translateZ(0);
   }
-  18% {
-    transform: rotateY(5.6deg);
+  22% {
+    transform: rotateY(34deg) skewY(1.4deg) translateZ(0);
   }
-  44% {
-    transform: rotateY(9.2deg);
+  48% {
+    transform: rotateY(84deg) skewY(2deg) translateZ(0);
   }
-  68% {
-    transform: rotateY(7.4deg);
-  }
-  86% {
-    transform: rotateY(2.6deg);
+  76% {
+    transform: rotateY(142deg) skewY(1deg) translateZ(0);
   }
   100% {
-    transform: rotateY(0deg);
-  }
-}
-
-@keyframes curveRootPrev {
-  0% {
-    transform: rotateY(0deg);
-  }
-  18% {
-    transform: rotateY(30deg);
-  }
-  44% {
-    transform: rotateY(78deg);
-  }
-  68% {
-    transform: rotateY(136deg);
-  }
-  86% {
-    transform: rotateY(169deg);
-  }
-  100% {
-    transform: rotateY(180deg);
-  }
-}
-
-@keyframes curveSegPrev {
-  0% {
-    transform: rotateY(0deg);
-  }
-  18% {
-    transform: rotateY(-5.6deg);
-  }
-  44% {
-    transform: rotateY(-9.2deg);
-  }
-  68% {
-    transform: rotateY(-7.4deg);
-  }
-  86% {
-    transform: rotateY(-2.6deg);
-  }
-  100% {
-    transform: rotateY(0deg);
+    transform: rotateY(180deg) skewY(0deg) translateZ(0);
   }
 }
 
@@ -151,8 +123,8 @@ html, body {
   0% {
     opacity: 0;
   }
-  44% {
-    opacity: 0.24;
+  46% {
+    opacity: 0.18;
   }
   100% {
     opacity: 0;
@@ -163,36 +135,71 @@ html, body {
   0% {
     opacity: 0;
   }
-  42% {
-    opacity: 0.3;
+  46% {
+    opacity: 0.9;
   }
   100% {
     opacity: 0;
   }
 }
 
-.animate-curve-root-next {
-  animation: curveRootNext 0.78s cubic-bezier(0.32, 0.04, 0.18, 1) forwards;
+.animate-single-page-next {
+  animation: singlePageNext 0.54s cubic-bezier(0.28, 0.08, 0.2, 1) forwards;
 }
 
-.animate-curve-seg-next {
-  animation: curveSegNext 0.78s cubic-bezier(0.32, 0.04, 0.18, 1) forwards;
-}
-
-.animate-curve-root-prev {
-  animation: curveRootPrev 0.78s cubic-bezier(0.32, 0.04, 0.18, 1) forwards;
-}
-
-.animate-curve-seg-prev {
-  animation: curveSegPrev 0.78s cubic-bezier(0.32, 0.04, 0.18, 1) forwards;
+.animate-single-page-prev {
+  animation: singlePagePrev 0.54s cubic-bezier(0.28, 0.08, 0.2, 1) forwards;
 }
 
 .animate-page-flip-shadow {
-  animation: pageFlipCastShadow 0.78s ease-in-out forwards;
+  animation: pageFlipCastShadow 0.54s ease-in-out forwards;
 }
 
 .animate-page-flip-sheen {
-  animation: pageFlipSheen 0.78s ease-in-out forwards;
+  animation: pageFlipSheen 0.54s ease-in-out forwards;
+}
+
+/* Real-Life Heavy Hardcover Open/Close Hinge (Pure GPU Transform; zero animated box-shadow repaints!) */
+@keyframes hardcoverOpen {
+  0% {
+    transform: rotateY(0deg) translateZ(0);
+  }
+  100% {
+    transform: rotateY(-180deg) translateZ(0);
+  }
+}
+
+@keyframes hardcoverClose {
+  0% {
+    transform: rotateY(0deg) translateZ(0);
+  }
+  100% {
+    transform: rotateY(180deg) translateZ(0);
+  }
+}
+
+@keyframes mobileCoverOpen {
+  0% {
+    transform: perspective(1400px) rotateY(0deg) translateZ(0);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1400px) rotateY(-115deg) translateZ(0);
+    opacity: 0;
+  }
+}
+
+.animate-hardcover-open {
+  animation: hardcoverOpen 0.7s cubic-bezier(0.24, 0.08, 0.2, 1) forwards;
+}
+
+.animate-hardcover-close {
+  animation: hardcoverClose 0.68s cubic-bezier(0.24, 0.08, 0.2, 1) forwards;
+}
+
+.animate-mobile-cover-open {
+  animation: mobileCoverOpen 0.56s cubic-bezier(0.24, 0.08, 0.18, 1) forwards;
+  transform-origin: left center;
 }
 
 /* Corner curl shading for flat notebook */
@@ -285,16 +292,17 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .animate-notebook-next,
   .animate-notebook-prev,
-  .animate-curve-root-next,
-  .animate-curve-seg-next,
-  .animate-curve-root-prev,
-  .animate-curve-seg-prev,
+  .animate-single-page-next,
+  .animate-single-page-prev,
   .animate-page-flip-shadow,
   .animate-page-flip-sheen,
   .animate-hp-logo-spin,
   .animate-hp-logo-glow,
   .animate-hp-logo-float,
-  .animate-hp-logo-shimmer {
+  .animate-hp-logo-shimmer,
+  .animate-hardcover-open,
+  .animate-hardcover-close,
+  .animate-mobile-cover-open {
     animation: none !important;
   }
 }

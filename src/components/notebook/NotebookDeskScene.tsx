@@ -2,120 +2,174 @@
 
 import React from "react";
 import Image from "next/image";
-import { ArrowRight, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { NOTEBOOK_SPREADS } from "./NotebookSpreads";
 import AnimatedHpLogo from "../AnimatedHpLogo";
 
 /**
- * Tactile desk flat-lay props flanking the closed front & back covers
- * so wide desktop viewports look like a sunlit creative workspace.
+ * Swiss-editorial technical & coding drafting backdrop matching notebook-cover-technical.jpg
+ * (#F4F1EA archival paper, #9E0B26 crimson accent, #0F172A graphite ink).
+ * Pure static GPU-friendly markup (zero blur/filter/animations) for locked 60/120fps flips.
  */
-export function DeskFlatLayProps() {
+export function DeskFlatLayProps({ open = false }: { open?: boolean }) {
   return (
     <div
       aria-hidden="true"
-      className="hidden lg:block absolute inset-0 pointer-events-none overflow-hidden z-0"
+      style={{ contain: "layout style paint" }}
+      className={`absolute inset-0 pointer-events-none overflow-hidden z-0 transition-opacity duration-300 ${
+        open ? "opacity-45" : "opacity-100"
+      }`}
     >
-      {/* Diagonal Warm Sunlight Beam Across Desk */}
-      <div
-        className="absolute inset-0 opacity-45"
-        style={{
-          background:
-            "linear-gradient(125deg, rgba(255,253,245,0.65) 0%, rgba(255,248,225,0.22) 32%, transparent 56%)",
-        }}
-      />
+      {/* Subtle Corner Registration Crop Marks */}
+      <span className="hidden sm:block absolute top-3.5 left-3.5 w-5 h-5 border-t border-l border-[#0F172A]/35" />
+      <span className="hidden sm:block absolute top-3.5 right-3.5 w-5 h-5 border-t border-r border-[#0F172A]/35" />
+      <span className="hidden sm:block absolute bottom-3.5 left-3.5 w-5 h-5 border-b border-l border-[#0F172A]/35" />
+      <span className="hidden sm:block absolute bottom-3.5 right-3.5 w-5 h-5 border-b border-r border-[#0F172A]/35" />
 
-      {/* Left Desk: Warm Ceramic Chai/Coffee Cup with Soft Shadow */}
+      {/* Top-Right Echo of the Cover's Deep Crimson Geometric Block + Subtle PCB Hairlines */}
+      <div className="hidden lg:block absolute top-0 right-[8%] w-52 xl:w-64 h-44 xl:h-52 bg-[#9E0B26]/[0.075] border-x border-b border-[#9E0B26]/20">
+        <div className="absolute top-3 left-3 font-mono text-[9px] tracking-[0.2em] uppercase text-[#9E0B26]/65 font-semibold">
+          SYS.KERNEL // V2.6
+        </div>
+        <div className="absolute bottom-3 right-3 font-mono text-[8.5px] tracking-[0.16em] text-[#9E0B26]/55">
+          0x9E 0x0B 0x26
+        </div>
+      </div>
+
+      {/* Single Lightweight Orbital CAD & PCB Drafting SVG Spanning Viewport */}
       <svg
-        viewBox="0 0 220 220"
-        className="absolute top-12 left-8 xl:left-14 w-40 xl:w-48 h-40 xl:h-48 drop-shadow-[12px_16px_18px_rgba(30,20,10,0.18)]"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        className="hidden lg:block absolute inset-0 w-full h-full"
       >
-        {/* Saucer */}
-        <circle cx="105" cy="110" r="82" fill="#FAF7F0" stroke="#D6CEC0" strokeWidth="2" />
-        <circle cx="105" cy="110" r="56" fill="#EFEAE0" />
-        {/* Cup Handle */}
-        <path
-          d="M158 96 C188 94 192 126 160 124"
-          fill="none"
-          stroke="#FFFFFF"
-          strokeWidth="12"
-          strokeLinecap="round"
-        />
-        {/* Cup Rim & Tea */}
-        <circle cx="105" cy="110" r="52" fill="#FFFFFF" stroke="#E2DACB" strokeWidth="2" />
-        <circle cx="105" cy="110" r="43" fill="#B4693E" />
-        <circle cx="105" cy="110" r="39" fill="#9A532B" />
-        <ellipse cx="92" cy="96" rx="14" ry="7" fill="#FDE68A" opacity="0.22" transform="rotate(-28 92 96)" />
+        <g fill="none" stroke="#0F172A" strokeOpacity="0.11" strokeWidth="1">
+          {/* Concentric Orbital Arcs Framing the Notebook Center */}
+          <circle cx="720" cy="450" r="390" />
+          <circle cx="720" cy="450" r="520" strokeDasharray="5 7" />
+          <circle cx="720" cy="450" r="660" strokeOpacity="0.07" />
+          {/* Secondary Left Orbit Echoing Cover Node */}
+          <circle cx="240" cy="495" r="140" stroke="#9E0B26" strokeOpacity="0.14" strokeDasharray="4 6" />
+          <circle cx="240" cy="495" r="68" stroke="#0F172A" strokeOpacity="0.1" />
+          {/* Crosshair Guide Axes */}
+          <line x1="0" y1="450" x2="1440" y2="450" strokeOpacity="0.06" />
+          <line x1="720" y1="0" x2="720" y2="900" strokeOpacity="0.06" />
+        </g>
+
+        {/* Delicate PCB Branching Traces Leading From Outer Margins Toward Center */}
+        <g fill="none" strokeWidth="1.2">
+          <polyline
+            points="0,190 128,190 168,230 278,230"
+            stroke="#0F172A"
+            strokeOpacity="0.16"
+          />
+          <circle cx="278" cy="230" r="3.5" fill="#9E0B26" fillOpacity="0.45" />
+          <polyline
+            points="0,210 112,210 148,246 238,246"
+            stroke="#9E0B26"
+            strokeOpacity="0.2"
+          />
+          <circle cx="238" cy="246" r="2.5" fill="#0F172A" fillOpacity="0.3" />
+
+          <polyline
+            points="1440,680 1296,680 1252,636 1154,636"
+            stroke="#0F172A"
+            strokeOpacity="0.15"
+          />
+          <circle cx="1154" cy="636" r="3.5" fill="#9E0B26" fillOpacity="0.42" />
+          <polyline
+            points="1440,260 1312,260 1272,300 1210,300"
+            stroke="#9E0B26"
+            strokeOpacity="0.18"
+          />
+          <circle cx="1210" cy="300" r="3" fill="#0F172A" fillOpacity="0.28" />
+        </g>
+
+        {/* Ringed Satellite Nodes */}
+        <g>
+          <circle cx="240" cy="495" r="9" fill="#F4F1EA" stroke="#9E0B26" strokeOpacity="0.48" strokeWidth="1.5" />
+          <circle cx="240" cy="495" r="3.5" fill="#9E0B26" fillOpacity="0.6" />
+          <circle cx="1200" cy="450" r="8" fill="#F4F1EA" stroke="#0F172A" strokeOpacity="0.35" strokeWidth="1.5" />
+          <circle cx="1200" cy="450" r="3" fill="#0F172A" fillOpacity="0.4" />
+          <circle cx="330" cy="705" r="6" fill="#F4F1EA" stroke="#0F172A" strokeOpacity="0.28" strokeWidth="1.2" />
+          <circle cx="330" cy="705" r="2.2" fill="#0F172A" fillOpacity="0.35" />
+        </g>
       </svg>
 
-      {/* Left Desk Bottom: Wooden Scale Ruler & Drafting Pen */}
-      <div className="absolute bottom-14 left-10 xl:left-16 flex flex-col gap-5 -rotate-6">
-        {/* Drafting Pen */}
-        <svg viewBox="0 0 260 28" className="w-56 xl:w-64 h-7 drop-shadow-[4px_8px_10px_rgba(15,23,42,0.2)]">
-          <polygon points="8,14 30,8 30,20" fill="#E2E8F0" />
-          <polygon points="8,14 16,11.5 16,16.5" fill="#0F172A" />
-          <rect x="30" y="7" width="175" height="14" rx="2" fill="#1E293B" />
-          <rect x="195" y="6" width="12" height="16" fill="#F59E0B" />
-          <rect x="207" y="7" width="42" height="14" rx="4" fill="#334155" />
-          <path d="M150 7 L200 7 L200 4 L156 4" fill="#F59E0B" />
-        </svg>
+      {/* Subtle Left Coding Panel (Clean Swiss Monospace — Flanking Margin Only) */}
+      <div className="hidden lg:block absolute top-11 left-7 xl:left-12 w-60 xl:w-72 border-l-2 border-[#9E0B26]/35 pl-3.5 py-1 font-mono text-[9.5px] xl:text-[10.5px] leading-relaxed text-[#0F172A]/60">
+        <div className="text-[8.5px] font-bold tracking-[0.22em] uppercase text-[#9E0B26]/70 mb-1.5">
+          01 // systems.config.ts
+        </div>
+        <pre className="whitespace-pre overflow-hidden font-mono">{`export const stack = {
+  runtime: "next@14 + react",
+  render:  "gpu-leaf // 60fps",
+  core:    ["TS", "Go", "Py"],
+  mode:    "deterministic",
+};`}</pre>
+      </div>
 
-        {/* Wooden Scale Ruler */}
-        <div className="w-60 xl:w-72 h-10 bg-[#E6C79C] border border-[#B0895A] rounded-[3px] shadow-[6px_10px_16px_rgba(30,20,10,0.16)] flex items-end justify-between px-3 pb-1">
-          {Array.from({ length: 19 }).map((_, idx) => (
-            <div
+      {/* Subtle Left Bottom Terminal / Git Log Vibe */}
+      <div className="hidden lg:block absolute bottom-16 left-7 xl:left-12 w-64 xl:w-72 font-mono text-[9px] xl:text-[9.5px] leading-[1.65] text-[#0F172A]/55">
+        <div className="border-b border-[#0F172A]/15 pb-1 mb-1.5 flex items-center justify-between text-[8.5px] tracking-[0.18em] uppercase font-bold">
+          <span>$ git status --short</span>
+          <span className="text-[#9E0B26]/70">main</span>
+        </div>
+        <div>
+          <span className="text-[#9E0B26]/70 font-bold">M</span>{" "}
+          <span>NotebookPortfolio.tsx</span>
+        </div>
+        <div>
+          <span className="text-[#9E0B26]/70 font-bold">A</span>{" "}
+          <span>notebook-cover-technical.jpg</span>
+        </div>
+        <div className="mt-2 pt-1.5 border-t border-[#0F172A]/15 flex items-end justify-between gap-1 h-4">
+          {Array.from({ length: 17 }).map((_, idx) => (
+            <span
               key={idx}
-              className={`w-px bg-[#5C4024]/60 ${idx % 3 === 0 ? "h-4" : "h-2"}`}
+              className={`w-px bg-[#0F172A]/30 ${
+                idx % 4 === 0 ? "h-3.5" : idx % 2 === 0 ? "h-2" : "h-1.5"
+              }`}
             />
           ))}
         </div>
       </div>
 
-      {/* Left Desk Mid Sticky Note */}
-      <div className="hidden xl:block absolute top-[46%] left-12 w-44 bg-[#FEF08A] p-4 rounded-[2px] shadow-[6px_10px_18px_rgba(30,20,10,0.14)] rotate-[-3deg] border border-[#EAB308]/40">
-        <div className="w-12 h-3 bg-[#FB7185]/70 mx-auto -mt-5 mb-2 rotate-2" />
-        <p className="font-space font-bold text-xs text-[#422006]">
-          Notebook Index
-        </p>
-        <p className="font-inter text-[11px] text-[#713F12] mt-1 leading-snug">
-          6 illustrated spreads: Udyra Go Auth, SIH-2026 Custody, Relay AI &amp; Contact.
-        </p>
+      {/* Subtle Right Upper Telemetry / Build Output Readout */}
+      <div className="hidden lg:block absolute top-[24%] right-7 xl:right-12 w-56 xl:w-64 text-right font-mono text-[9px] xl:text-[10px] leading-relaxed text-[#0F172A]/58">
+        <div className="text-[8.5px] font-bold tracking-[0.2em] uppercase text-[#0F172A]/65 mb-1">
+          NODE_01 // BUILD_LOG
+        </div>
+        <div className="text-[#9E0B26]/75 font-semibold">
+          &gt; tsc --noEmit · 0 errors
+        </div>
+        <div>&gt; next build · static ok</div>
+        <div>&gt; frame &lt; 16.6ms · GPU</div>
+        <div className="mt-1.5 inline-block px-1.5 py-0.5 border border-[#0F172A]/20 text-[8px] tracking-[0.18em] uppercase">
+          BUS: 64-BIT // READY
+        </div>
       </div>
 
-      {/* Right Desk Top: Pressed Botanical Leaf & Washi Tape Rolls */}
-      <div className="absolute top-12 right-10 xl:right-16 flex flex-col items-end gap-5">
-        <div className="flex items-center gap-4 rotate-6">
-          {/* Coral Washi Roll */}
-          <div className="w-14 h-14 rounded-full bg-[#FF8FA3] border-4 border-[#FB7185] shadow-[4px_8px_14px_rgba(15,23,42,0.16)] flex items-center justify-center">
-            <div className="w-6 h-6 rounded-full bg-[#E5D8C5] border border-black/15" />
-          </div>
-          {/* Mint Washi Roll */}
-          <div className="w-12 h-12 rounded-full bg-[#63E6BE] border-4 border-[#10B981] shadow-[4px_8px_14px_rgba(15,23,42,0.16)] flex items-center justify-center">
-            <div className="w-5 h-5 rounded-full bg-[#E5D8C5] border border-black/15" />
-          </div>
+      {/* Subtle Right Lower Shader / Graph Snippet */}
+      <div className="hidden lg:block absolute bottom-16 right-7 xl:right-12 w-60 xl:w-72 border-r-2 border-[#0F172A]/25 pr-3.5 py-1 text-right font-mono text-[9px] xl:text-[10px] leading-relaxed text-[#0F172A]/52">
+        <div className="text-[8.5px] font-bold tracking-[0.2em] uppercase text-[#9E0B26]/65 mb-1">
+          shader // pipeline.glsl
         </div>
-
-        {/* Pressed Leaf Accent */}
-        <svg viewBox="0 0 140 160" className="w-28 xl:w-32 h-32 xl:h-36 rotate-12 drop-shadow-[4px_8px_12px_rgba(15,23,42,0.12)]">
-          <path d="M70 150 C68 100 68 50 70 16" stroke="#166534" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M70 20 C35 42 22 86 70 124 C118 86 105 42 70 20 Z" fill="#10B981" opacity="0.82" />
-          <path d="M70 46 L48 64 M70 68 L44 86 M70 54 L94 72 M70 78 L96 96" stroke="#065F46" strokeWidth="1.4" opacity="0.6" />
-        </svg>
+        <pre className="whitespace-pre overflow-hidden font-mono">{`vec3 trace(vec3 p, vec3 d) {
+  float k = dot(p, d);
+  return normalize(d * k);
+}`}</pre>
+        <div className="mt-2 flex items-center justify-end gap-2 text-[8px] tracking-[0.18em] uppercase font-bold text-[#0F172A]/65">
+          <span>TS · GO · PY · WEBGL</span>
+          <span className="px-1.5 py-0.5 bg-[#0F172A]/85 text-[#F4F1EA]">
+            VOL.04
+          </span>
+        </div>
       </div>
 
-      {/* Right Desk Bottom: Pinned Polaroid-style Stamp Card */}
-      <div className="hidden xl:block absolute bottom-14 right-14 w-48 bg-white p-3.5 rounded-[3px] shadow-[8px_12px_20px_rgba(15,23,42,0.16)] rotate-[4deg] border border-black/10">
-        <div className="bg-[#E0F2FE] p-3 rounded-[2px] border border-[#0284C7]/20 text-center">
-          <p className="font-space font-extrabold text-xs text-[#0C4A6E]">
-            @himang707
-          </p>
-          <p className="font-inter text-[10px] text-[#0369A1] mt-0.5">
-            Ahmedabad · Rai University &apos;29
-          </p>
-        </div>
-        <p className="font-inter text-[10px] text-[#475569] mt-2 text-center">
-          Click the notebook cover or press → to open
-        </p>
+      {/* Faint Mobile/Tablet Watermark Coding Header (Zero Clutter!) */}
+      <div className="lg:hidden absolute top-2 inset-x-4 flex items-center justify-between font-mono text-[8px] tracking-[0.18em] uppercase text-[#0F172A]/35">
+        <span>SYS.KERNEL // V2.6</span>
+        <span className="text-[#9E0B26]/45">0x4F · READY</span>
       </div>
     </div>
   );
@@ -127,174 +181,63 @@ export function DeskFlatLayProps() {
  */
 export function FrontCoverFace({
   sheen,
-  interactive = false,
 }: {
   sheen?: { gx: number; gy: number };
-  interactive?: boolean;
 }) {
   return (
-    <div className="relative w-full h-full bg-[#FCFBF7] rounded-l-[6px] rounded-r-[14px] border-2 border-[#1E293B] overflow-hidden flex flex-col justify-between select-none">
-      {/* Left Cloth Spine Binding Band */}
-      <div className="absolute inset-y-0 left-0 w-7 sm:w-9 bg-[#1E293B] z-30 flex flex-col justify-between py-6 items-center">
-        <span className="w-4 h-px bg-white/25" />
-        <span className="font-space text-[9px] font-bold tracking-[0.3em] uppercase text-white/60 [writing-mode:vertical-rl] rotate-180">
-          HIMANG PANCHAL · 2026
-        </span>
-        <span className="w-4 h-px bg-white/25" />
-      </div>
+    <div className="relative w-full h-full bg-[#F4F1EA] rounded-l-[6px] rounded-r-[14px] border-2 border-[#0F172A] overflow-hidden select-none">
+      {/* Full-Bleed Bespoke Technical Editorial Poster — Locked Completely Still (Zero Hover Move/Zoom) */}
+      <Image
+        src="/images/notebook-cover-technical.jpg"
+        alt="Technical systems notebook front cover"
+        fill
+        sizes="(max-width: 640px) 90vw, 500px"
+        priority
+        className="object-cover object-center"
+      />
 
-      {/* Right Vertical Elastic Closure Strap */}
-      <div className="absolute inset-y-0 right-5 sm:right-6 w-3 bg-[#E11D48] shadow-inner z-30 opacity-90" />
-
-      {/* Subtle Paper Dot Grid on Cover */}
+      {/* Subtle Left Spine Crease Shadow for Real Hardcover Feel */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none opacity-40"
+        className="pointer-events-none absolute inset-y-0 left-0 w-5 z-20"
         style={{
-          backgroundImage: "radial-gradient(#94A3B8 1px, transparent 1px)",
-          backgroundSize: "18px 18px",
+          background:
+            "linear-gradient(90deg, rgba(0,0,0,0.28) 0%, rgba(255,255,255,0.14) 42%, rgba(0,0,0,0) 100%)",
         }}
       />
 
-      {/* Interactive 3D Cover Gloss Light Sheen */}
+      {/* Subtle Gloss Light Sheen */}
       {sheen && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none z-20 transition-opacity duration-200"
+          className="absolute inset-0 pointer-events-none z-20"
           style={{
-            background: `radial-gradient(circle at ${sheen.gx}% ${sheen.gy}%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.08) 38%, transparent 72%)`,
+            background: `radial-gradient(circle at ${sheen.gx}% ${sheen.gy}%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 38%, transparent 72%)`,
           }}
         />
       )}
 
-      {/* Top Cover Title Plaque */}
-      <div className="relative z-20 pl-10 sm:pl-14 pr-10 sm:pr-11 pt-4 sm:pt-7 space-y-1.5 sm:space-y-2.5">
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <AnimatedHpLogo
-            variant="mark"
-            rounded="rounded-md"
-            className="w-7 h-7 sm:w-8 sm:h-8"
-          />
-          <div className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 rounded bg-[#FFD166] border border-black/20 font-space text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#1E1B18]">
-            <span>Field Notebook</span>
-            <span>·</span>
-            <span>@himang707</span>
-          </div>
-        </div>
-
-        <div>
-          <h1 className="font-space font-extrabold text-2xl sm:text-3xl xl:text-4xl tracking-tight text-[#0F172A] leading-tight">
-            Himang Panchal
-          </h1>
-          <p className="font-inter text-[11px] sm:text-xs text-[#334155] font-semibold mt-0.5">
-            Frontend Developer &amp; AI/ML Enthusiast
-          </p>
-          <p className="font-inter text-[10px] sm:text-[11px] text-[#475569] truncate">
-            Rai University &apos;29 · Ahmedabad · himangpanchal707@gmail.com
-          </p>
-        </div>
-
-        {/* Colorful Quick Cover Tags */}
-        <div className="flex flex-wrap gap-1 sm:gap-1.5">
-          <span className="px-1.5 sm:px-2 py-0.5 rounded bg-[#E0F2FE] border border-[#0284C7]/30 font-space text-[9px] sm:text-[10px] font-bold text-[#0369A1]">
-            React &amp; Next.js
-          </span>
-          <span className="px-1.5 sm:px-2 py-0.5 rounded bg-[#FFE4E6] border border-[#FB7185]/40 font-space text-[9px] sm:text-[10px] font-bold text-[#9F1239]">
-            Go Auth (Udyra)
-          </span>
-          <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-[#DCFCE7] border border-[#16A34A]/30 font-space text-[10px] font-bold text-[#166534]">
-            SIH-2026 &amp; CV
-          </span>
-        </div>
-      </div>
-
-      {/* Brass corner guard + Woven bookmark ribbon */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-2 right-2 w-5 h-5 border-t-2 border-r-2 border-[#D97706]/55 rounded-tr-[6px] z-30"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-10 w-3.5 h-8 bg-[#E11D48] shadow-sm z-30 rounded-t-[2px] [clip-path:polygon(0_0,100%_0,100%_100%,50%_72%,0_100%)]"
-      />
-
-      {/* Taped Portfolio Craft-Mat Art Plate + Open Trigger Pill */}
-      <div className="relative z-20 flex-1 min-h-0 flex flex-col justify-end gap-2 sm:gap-2.5 pl-10 sm:pl-14 pr-10 sm:pr-11 pb-3 sm:pb-5 pt-2">
-        <div className="relative w-full max-w-[330px] mx-auto aspect-[736/520] shrink min-h-0">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-1.5 left-4 w-9 sm:w-11 h-3 bg-[#FDE68A]/85 border border-black/15 -rotate-6 z-20"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-1.5 right-4 w-9 sm:w-11 h-3 bg-[#BAE6FD]/85 border border-black/15 rotate-6 z-20"
-          />
-          <div className="w-full h-full rounded-lg overflow-hidden border-2 border-[#1E293B] shadow-[4px_5px_0px_rgba(15,23,42,0.2)] bg-[#1B4332]">
-            <Image
-              src="/images/notebook-cover-art.jpg"
-              alt="Himang Panchal Creative Portfolio Illustration"
-              width={736}
-              height={520}
-              priority
-              className={`w-full h-full object-cover ${
-                interactive ? "transition-transform duration-500 group-hover:scale-[1.03]" : ""
-              }`}
-            />
-          </div>
-        </div>
-
-        <div className="flex flex-col items-center gap-1 relative z-30 shrink-0">
-          <p className="font-mono text-[9px] sm:text-[10px] italic text-[#475569]/90 tracking-wide text-center">
-            Handwritten field notes · chai &amp; late nights
-          </p>
-          <span
-            className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#1E293B] text-white font-space text-[11px] sm:text-xs font-bold tracking-wider uppercase shadow-[3px_3px_0px_#FFD166] transition-colors ${
-              interactive ? "group-hover:bg-[#0284C7]" : ""
-            }`}
-          >
-            <span>Open Notebook</span>
-            <ArrowRight
-              className={`w-3.5 h-3.5 transition-transform ${
-                interactive ? "group-hover:translate-x-1" : ""
-              }`}
-            />
-          </span>
-        </div>
-      </div>
+      <span className="sr-only">Open Notebook</span>
     </div>
   );
 }
 
 /**
- * Closed Front Cover (Opening State 0) — crisp flat view (no 3D tilt/flip animations)
+ * Closed Front Cover (Opening State 0) — pure clean hardcover book locked still in one spot.
+ * Index divider tabs appear ONLY after opening the notebook.
  */
 export function ClosedFrontCover({
   onOpen,
-  onJumpTo,
+  isOpening = false,
 }: {
   onOpen: () => void;
-  onJumpTo: (spreadIdx: number) => void;
+  onJumpTo?: (spreadIdx: number) => void;
   isOpening?: boolean;
 }) {
   return (
     <div className="relative z-20 flex items-center justify-center w-full h-full">
       <div className="relative flex items-stretch w-[88vw] max-w-[390px] sm:w-[86vw] sm:max-w-[460px] lg:w-full lg:max-w-none h-[min(76dvh,640px)] min-h-[360px] sm:min-h-[460px] lg:h-full">
-        {/* Protruding Colorful Tabs Peeking Out Right Edge of Closed Notebook */}
-        <div className="hidden sm:flex flex-col justify-center gap-2 lg:gap-2.5 absolute top-6 bottom-6 left-[calc(100%-6px)] z-10">
-          {NOTEBOOK_SPREADS.map((tab, idx) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => onJumpTo(idx)}
-              style={{ backgroundColor: tab.tabColor, color: tab.tabText }}
-              className="pl-3 pr-2.5 lg:pl-3.5 lg:pr-3 py-1.5 lg:py-2 rounded-r-md border-y border-r border-black/20 font-space text-[10px] lg:text-xs font-extrabold shadow-[2px_2px_0px_rgba(15,23,42,0.18)] hover:translate-x-1.5 transition-transform cursor-pointer whitespace-nowrap"
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Physical Closed Hardcover Book */}
+        {/* Physical Closed Hardcover Book — Fixed Position & Shadow on Hover */}
         <div
           onClick={onOpen}
           role="button"
@@ -305,9 +248,11 @@ export function ClosedFrontCover({
               onOpen();
             }
           }}
-          className="relative z-20 w-full h-full rounded-l-[6px] rounded-r-[14px] shadow-[0_20px_48px_rgba(15,23,42,0.24),8px_8px_0px_#E6DEC8,12px_12px_0px_#1E293B] hover:shadow-[0_24px_56px_rgba(15,23,42,0.3),8px_8px_0px_#E6DEC8,12px_12px_0px_#1E293B] cursor-pointer group select-none transition-shadow duration-200"
+          className={`relative z-20 w-full h-full rounded-l-[6px] rounded-r-[14px] shadow-[0_22px_50px_rgba(24,20,14,0.24),8px_8px_0px_#E6DEC8,12px_12px_0px_#1E293B] cursor-pointer select-none ${
+            isOpening ? "animate-mobile-cover-open" : ""
+          }`}
         >
-          <FrontCoverFace interactive />
+          <FrontCoverFace />
         </div>
       </div>
     </div>
@@ -315,7 +260,9 @@ export function ClosedFrontCover({
 }
 
 /**
- * Shared Back Cover face used both at rest and during smooth 3D closing turns.
+ * Shared Back Cover face — matches the front cover's archival off-white paper (#F4F1EA),
+ * deep crimson accent (#9E0B26), and hairline orbital CAD geometry, while staying calm,
+ * clean, and distinctly a real book's back cover (zero barcode or gimmicky extras).
  */
 export function BackCoverFace({
   interactive = false,
@@ -327,64 +274,109 @@ export function BackCoverFace({
   onRestart?: () => void;
 }) {
   return (
-    <div className="relative w-full h-full bg-[#1E293B] text-[#F8FAFC] rounded-r-[6px] rounded-l-[14px] shadow-[0_28px_65px_rgba(15,23,42,0.34),-8px_8px_0px_#E6DEC8,-12px_12px_0px_#0F172A] border-2 border-[#0F172A] overflow-hidden flex flex-col justify-between p-5 sm:p-8 lg:p-9 select-none">
-      {/* Right Cloth Spine Binding */}
-      <div className="absolute inset-y-0 right-0 w-7 sm:w-9 bg-[#0F172A] flex items-center justify-center">
-        <span className="font-space text-[9px] font-bold tracking-[0.3em] uppercase text-white/45 [writing-mode:vertical-rl]">
-          BACK COVER · EDITION 2026
+    <div
+      className="relative w-full h-full bg-[#F4F1EA] text-[#141414] rounded-r-[6px] rounded-l-[14px] shadow-[0_24px_56px_rgba(15,23,42,0.26),-8px_8px_0px_#E6DEC8,-12px_12px_0px_#0F172A] border-2 border-[#0F172A] overflow-hidden flex flex-col justify-between p-5 sm:p-7 lg:p-8 select-none"
+      style={{
+        backgroundImage:
+          "radial-gradient(rgba(15,23,42,0.085) 1px, transparent 1px)",
+        backgroundSize: "24px 24px",
+      }}
+    >
+      {/* Subtle Bottom-Left Crimson Block (Mirrors Front Cover's Top Crimson Rectangle) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 w-32 sm:w-40 h-28 sm:h-36 bg-[#9E0B26]"
+      >
+        <div className="absolute top-3 left-3 font-mono text-[8.5px] font-semibold tracking-[0.2em] uppercase text-[#F4F1EA]/80">
+          ED. 2026
+        </div>
+      </div>
+
+      {/* Minimal Concentric Orbital Hairline Echoing Front Cover */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 460 640"
+        preserveAspectRatio="xMidYMid slice"
+        className="pointer-events-none absolute inset-0 w-full h-full"
+      >
+        <g fill="none" stroke="#0F172A" strokeOpacity="0.11" strokeWidth="1">
+          <circle cx="110" cy="520" r="150" />
+          <circle cx="110" cy="520" r="245" strokeDasharray="4 6" />
+          <circle cx="110" cy="520" r="350" strokeOpacity="0.07" />
+        </g>
+        <circle cx="238" cy="404" r="4" fill="#9E0B26" fillOpacity="0.85" />
+      </svg>
+
+      {/* Right Cloth Spine Binding (Mirror of Front Cover Left Spine Crease) */}
+      <div className="absolute inset-y-0 right-0 w-7 sm:w-9 bg-[#0F172A] flex items-center justify-center z-10">
+        <span className="font-mono text-[8.5px] font-semibold tracking-[0.28em] uppercase text-white/55 [writing-mode:vertical-rl]">
+          SYSTEMS · VOL.04
         </span>
       </div>
 
-      {/* Left Vertical Coral Elastic Strap */}
-      <div className="absolute inset-y-0 left-5 sm:left-6 w-3 bg-[#E11D48] opacity-90" />
+      {/* Subtle Corner Registration Marks Echoing Front Cover */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-3.5 left-3.5 w-3.5 h-3.5 border-t border-l border-[#0F172A]/45"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-3.5 right-10 sm:right-12 w-3.5 h-3.5 border-t border-r border-[#0F172A]/45"
+      />
 
-      <div className="pl-8 pr-8 flex items-center justify-between text-[10px] font-space uppercase tracking-[0.22em] text-[#94A3B8]">
-        <span>Colophon</span>
-        <span>@himang707</span>
+      {/* Top Header Line */}
+      <div className="relative z-10 pr-8 sm:pr-10 flex items-center justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.22em] text-[#3A3A3A] border-b border-[#0F172A]/20 pb-2.5">
+        <span className="font-semibold text-[#141414]">Back Cover</span>
+        <span className="text-[#9E0B26] font-semibold">VOL. 04</span>
       </div>
 
-      <div className="pl-8 pr-8 my-auto space-y-5 text-center">
-        <div className="mx-auto flex justify-center">
-          <AnimatedHpLogo
-            variant="mark"
-            rounded="rounded-2xl"
-            float
-            className="w-14 h-14 shadow-[0_8px_24px_rgba(168,85,247,0.35)]"
-          />
-        </div>
+      {/* Clean Minimal Center */}
+      <div className="relative z-10 pr-8 sm:pr-10 my-auto py-6 flex flex-col items-center text-center space-y-5">
+        <AnimatedHpLogo
+          variant="mark"
+          rounded="rounded-lg"
+          className="w-10 h-10"
+        />
 
-        <div>
-          <h2 className="font-space font-extrabold text-2xl sm:text-3xl text-white">
+        <div className="space-y-2 max-w-[270px]">
+          <h2 className="font-serif font-bold text-2xl sm:text-[28px] tracking-tight text-[#141414] leading-tight">
             Thanks for reading.
           </h2>
-          <p className="font-inter text-xs sm:text-sm text-[#CBD5E1] mt-2 leading-relaxed max-w-xs mx-auto">
-            Frontend Developer &amp; AI/ML Enthusiast · Ahmedabad, Gujarat, India · Rai University &apos;29
+          <div className="w-10 h-px bg-[#9E0B26] mx-auto" />
+          <p className="font-serif italic text-[12.5px] sm:text-[13px] text-[#333333] leading-relaxed">
+            Frontend Developer &amp; AI/ML Enthusiast · Ahmedabad, India
           </p>
         </div>
 
         {interactive && onReopen && onRestart && (
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
             <button
               type="button"
               onClick={onReopen}
-              className="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 font-space text-xs font-bold text-white transition-colors cursor-pointer"
+              className="px-3.5 py-1.5 bg-[#F4F1EA] hover:bg-white border border-[#0F172A]/45 font-mono text-[10.5px] font-medium text-[#141414] transition-colors cursor-pointer"
             >
-              ← Reopen Last Spread
+              ← Last Spread
             </button>
             <button
               type="button"
               onClick={onRestart}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#FFD166] hover:bg-[#FDE047] text-[#0F172A] font-space text-xs font-extrabold shadow-[3px_3px_0px_#E11D48] transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#0F172A] hover:bg-[#222831] text-[#F4F1EA] font-mono text-[10.5px] font-bold transition-colors cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Back to Front Cover</span>
+              <RotateCcw className="w-3 h-3" />
+              <span>Front Cover</span>
             </button>
           </div>
         )}
       </div>
 
-      <div className="pl-8 pr-8 text-center font-inter text-[11px] text-[#94A3B8]">
-        © {new Date().getFullYear()} Himang Panchal · himangpanchal707@gmail.com
+      {/* Clean Footer Right of the Crimson Block */}
+      <div className="relative z-10 pr-8 sm:pr-10 pl-32 sm:pl-40 text-right font-mono text-[8.5px] leading-relaxed text-[#3A3A3A]">
+        <div className="font-semibold text-[#141414] truncate">
+          © {new Date().getFullYear()} Himang Panchal
+        </div>
+        <div className="truncate text-[#555555]">
+          himangpanchal707@gmail.com
+        </div>
       </div>
     </div>
   );

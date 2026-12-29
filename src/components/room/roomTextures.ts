@@ -763,7 +763,7 @@ export function createNotebookCoverTexture(): THREE.CanvasTexture {
       c.restore();
       tex.needsUpdate = true;
     };
-    coverImg.src = "/images/notebook-cover-art.jpg";
+    coverImg.src = "/images/notebook-cover-technical.jpg";
   }
 
   return tex;

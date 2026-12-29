@@ -30,17 +30,6 @@ export function IntroBotanicalArt({ className = "" }: { className?: string }) {
       aria-hidden="true"
     >
       <defs>
-        <filter id={ids.grain} x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="3" result="noise" />
-          <feColorMatrix
-            type="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.16 0"
-            in="noise"
-            result="coloredNoise"
-          />
-          <feComposite operator="in" in2="SourceGraphic" />
-          <feBlend mode="multiply" in2="SourceGraphic" />
-        </filter>
         <radialGradient id={ids.gradA} cx="35%" cy="30%" r="72%">
           <stop offset="0%" stopColor="#7DD3FC" />
           <stop offset="55%" stopColor="#0284C7" />
@@ -58,7 +47,7 @@ export function IntroBotanicalArt({ className = "" }: { className?: string }) {
         </radialGradient>
       </defs>
 
-      <g filter={`url(#${ids.grain})`}>
+      <g>
         {/* Layered sunlit hills at base */}
         <path d="M0 280 C160 235 370 295 600 245 L600 340 L0 340 Z" fill="#FDE68A" opacity="0.55" />
         <path d="M0 305 C210 278 410 315 600 280 L600 340 L0 340 Z" fill="#A7F3D0" opacity="0.55" />
@@ -202,17 +191,6 @@ export function ColorfulRiverSpreadArt({ className = "" }: { className?: string 
       aria-hidden="true"
     >
       <defs>
-        <filter id={ids.grain} x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" result="noise" />
-          <feColorMatrix
-            type="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.14 0"
-            in="noise"
-            result="coloredNoise"
-          />
-          <feComposite operator="in" in2="SourceGraphic" />
-          <feBlend mode="multiply" in2="SourceGraphic" />
-        </filter>
         <linearGradient id={ids.gradA} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#06B6D4" />
           <stop offset="50%" stopColor="#2563EB" />
@@ -220,7 +198,7 @@ export function ColorfulRiverSpreadArt({ className = "" }: { className?: string 
         </linearGradient>
       </defs>
 
-      <g filter={`url(#${ids.grain})`}>
+      <g>
         {/* Soft distant watercolor sky hills */}
         <path d="M0 430 C210 385 430 475 690 420 C910 375 1060 415 1200 390 L1200 740 L0 740 Z" fill="#BAE6FD" opacity="0.45" />
 
@@ -296,17 +274,6 @@ export function ColorfulCitySpreadArt({ className = "" }: { className?: string }
       aria-hidden="true"
     >
       <defs>
-        <filter id={ids.grain} x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.58" numOctaves="3" result="noise" />
-          <feColorMatrix
-            type="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.15 0"
-            in="noise"
-            result="coloredNoise"
-          />
-          <feComposite operator="in" in2="SourceGraphic" />
-          <feBlend mode="multiply" in2="SourceGraphic" />
-        </filter>
         <linearGradient id={ids.gradA} x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#3B82F6" />
           <stop offset="50%" stopColor="#8B5CF6" />
@@ -314,7 +281,7 @@ export function ColorfulCitySpreadArt({ className = "" }: { className?: string }
         </linearGradient>
       </defs>
 
-      <g filter={`url(#${ids.grain})`}>
+      <g>
         {/* Flowing multi-hue aurora ribbon across sky */}
         <path
           d="M0 0 L1200 0 L1200 132 C1000 105 830 165 650 116 C440 62 270 148 110 112 C50 98 20 78 0 58 Z"
@@ -400,24 +367,13 @@ export function ColorfulBirdsSpreadArt({ className = "" }: { className?: string 
       aria-hidden="true"
     >
       <defs>
-        <filter id={ids.grain} x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.58" numOctaves="3" result="noise" />
-          <feColorMatrix
-            type="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.14 0"
-            in="noise"
-            result="coloredNoise"
-          />
-          <feComposite operator="in" in2="SourceGraphic" />
-          <feBlend mode="multiply" in2="SourceGraphic" />
-        </filter>
         <linearGradient id={ids.gradA} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#FDE68A" stopOpacity="0.45" />
           <stop offset="100%" stopColor="#7DD3FC" stopOpacity="0.05" />
         </linearGradient>
       </defs>
 
-      <g filter={`url(#${ids.grain})`}>
+      <g>
         {/* Soft golden diagonal sunbeams */}
         <polygon points="760,0 920,0 640,740 430,740" fill={`url(#${ids.gradA})`} />
 
@@ -507,21 +463,7 @@ export function ColorfulGardenSpreadArt({ className = "" }: { className?: string
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      <defs>
-        <filter id={ids.grain} x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.58" numOctaves="3" result="noise" />
-          <feColorMatrix
-            type="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.14 0"
-            in="noise"
-            result="coloredNoise"
-          />
-          <feComposite operator="in" in2="SourceGraphic" />
-          <feBlend mode="multiply" in2="SourceGraphic" />
-        </filter>
-      </defs>
-
-      <g filter={`url(#${ids.grain})`}>
+      <g>
         {/* Soft meadow horizon */}
         <path
           d="M0 640 C280 605 510 638 760 612 C950 592 1090 618 1200 588 L1200 740 L0 740 Z"

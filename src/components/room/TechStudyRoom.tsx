@@ -436,7 +436,6 @@ export default function TechStudyRoom({ onOpenNotebook }: TechStudyRoomProps) {
     endPos.z = THREE.MathUtils.clamp(endPos.z, -2.25, 2.75);
 
     controlsRef.current.enabled = false;
-    // Start the time-travel vortex immediately with zero click delay while gently pushing camera in!
     onOpenRef.current();
     glideRef.current = {
       startPos: cameraRef.current.position.clone(),
@@ -3573,8 +3572,8 @@ export default function TechStudyRoom({ onOpenNotebook }: TechStudyRoomProps) {
         <div className="pointer-events-auto inline-flex items-center gap-2.5 bg-[#1E1B18]/80 backdrop-blur-md border border-white/15 rounded-xl px-3 py-1.5 sm:px-3.5 sm:py-2 text-white shadow-lg">
           <AnimatedHpLogo
             variant="mark"
-            rounded="rounded-lg"
-            className="w-8 h-8 sm:w-9 sm:h-9"
+            rounded="rounded-md"
+            className="w-7 h-7 sm:w-8 sm:h-8"
           />
           <span className="font-space font-extrabold text-sm sm:text-base tracking-wide">
             Himang Panchal
